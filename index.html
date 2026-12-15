@@ -3,109 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>戰隊積分站</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#c8102e"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Xtreme Dash 戰隊積分站</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Alfa+Slab+One&family=Archivo:ital,wght@0,800;1,900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f7f5f2,#110c0d);--card:light-dark(#fff,#1c1416);--ink:light-dark(#161012,#f4eeee);--mute:light-dark(#6b6062,#a99c9e);--line:light-dark(#e6dfdc,#33282a);--red:#c8102e;--red2:light-dark(#9e0c24,#e0384f);--acc:#00a896;--gold:#d9a400}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#000;--card:#111114;--card2:#1b1b22;--ink:#fff;--mute:#9a9aa6;--line:#2c2c36;--indigo:#4a45a8;--indigo2:#7d78e0;--mag:#e0187f;--yel:#ffe600;--gray:#8c8c94}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
 .scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
 a{color:inherit}
-header{background:var(--red);color:#fff}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;max-width:1240px;margin:0 auto}
-.brand{font-weight:900;font-size:22px;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
-.brand svg{width:34px;height:34px}
-#who{font-size:13px;opacity:.9}
-nav{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:0 8px}
-nav a{flex:none;text-decoration:none;padding:10px 14px;font-weight:700;border-bottom:4px solid transparent;opacity:.85}
-nav a.on{border-color:#fff;opacity:1}
+header{background:#000;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+.brand{text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{font-family:Archivo,sans-serif;font-style:italic;font-weight:900;font-size:22px;color:var(--mag);letter-spacing:-.01em;line-height:1}
+.brand small{display:block;font-size:12px;color:var(--mute);font-weight:700}
+#who{font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.zones{display:flex;gap:6px;max-width:1240px;margin:0 auto;padding:0 16px 8px}
+.zones a{flex:none;text-decoration:none;font-weight:900;font-size:14px;padding:6px 14px;border-radius:99px;border:2px solid var(--line);color:var(--mute)}
+.zones a.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.zones a.az.on{background:var(--mag);border-color:var(--mag)}
+nav{display:flex;gap:2px;max-width:1240px;margin:0 auto;padding:0 8px}
+nav a{flex:none;text-decoration:none;padding:9px 12px;font-weight:700;border-bottom:4px solid transparent;color:var(--mute)}
+nav a.on{border-color:var(--yel);color:#fff}
 main{max-width:1240px;margin:0 auto;padding:20px 16px 60px}
 h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:4px 0 6px;font-weight:900}
 h2{font-size:24px;margin:32px 0 10px;font-weight:900}
 h3{margin:0 0 6px;font-size:18px}
 .sub{color:var(--mute);margin:0 0 18px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 16px}
-button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
-button{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:transparent;font-weight:700;cursor:pointer}
-button.pri{background:var(--red);border-color:var(--red);color:#fff}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid #fff;background:transparent;font-weight:700;cursor:pointer}
+button.pri{background:var(--mag);border-color:var(--mag);color:#fff}
+button.y{background:var(--yel);border-color:var(--yel);color:#000}
 button.sm{min-height:36px;padding:0 12px;font-size:14px}
-button:disabled{opacity:.45;cursor:default}
-select,input,textarea{min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
-input[type=checkbox]{min-height:22px;width:22px;height:22px;accent-color:var(--red)}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.seg{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
-.seg button{border:0;border-radius:0;min-height:40px}
-.seg button.on{background:var(--ink);color:var(--bg)}
+select,input{min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card2)}
+input[type=checkbox]{min-height:22px;width:22px;height:22px;accent-color:var(--mag)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px;align-items:center;min-height:min(62vh,520px);padding:10px 0 20px}
+.hero .eq{position:absolute;color:#4a4a52;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(12px,1.6vw,18px);pointer-events:none;white-space:nowrap}
+.hero h1{font-family:Archivo,"Noto Sans TC",sans-serif;font-size:clamp(38px,7vw,76px);text-transform:uppercase;margin:0}
+.hero .rpm{font-family:Archivo,"Noto Sans TC",sans-serif;font-weight:800;font-size:clamp(16px,2.4vw,24px);margin:6px 0 18px}
+.hero .yun{font-family:"Alfa Slab One",serif;font-size:clamp(30px,5vw,54px);line-height:1;margin-top:18px}
+.hero .yun small{display:block;font-family:Archivo,sans-serif;font-size:14px;color:var(--yel);margin-top:6px}
+.hero svg{width:100%;height:auto;max-height:440px}
+@media(max-width:700px){.hero{grid-template-columns:1fr;min-height:0}.hero svg{max-height:260px;order:-1}}
+.mini{display:flex;gap:14px;align-items:center}.mini svg{width:84px;height:84px;flex:none}
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 22px;align-items:end}
 .pd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;display:block;text-align:center}
-.pd .n{font-size:13px;font-weight:900;color:#fff;background:var(--mute);display:inline-block;border-radius:99px;padding:2px 10px}
-.pd.p1{background:var(--red);color:#fff;border:0;padding:26px 16px}.pd.p1 .n{background:#fff;color:var(--red)}
-.pd.p2 .n{background:var(--ink);color:var(--bg)}
+.pd .n{font-size:13px;font-weight:900;color:#000;background:var(--gray);display:inline-block;border-radius:99px;padding:2px 10px}
+.pd.p1{background:var(--indigo);border:0;padding:26px 16px;box-shadow:6px 6px 0 var(--mag)}.pd.p1 .n{background:var(--yel)}
+.pd.p2 .n{background:#fff}
 .pd .nm{font-size:clamp(18px,3vw,26px);font-weight:900;margin:8px 0 0;overflow-wrap:anywhere}
-.pd .pt{font-size:clamp(28px,5vw,44px);font-weight:900;line-height:1.1}
+.pd .pt{font-family:Archivo,sans-serif;font-size:clamp(28px,5vw,46px);font-weight:800;line-height:1.1}
 .pd .pt small{font-size:14px;font-weight:500;margin-left:4px}
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
 th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line)}
 th{font-size:13px;color:var(--mute);font-weight:700}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-tr.q td:first-child{box-shadow:inset 4px 0 var(--acc)}
-.rk{font-weight:900;width:3em}
+tr.q td:first-child{box-shadow:inset 4px 0 var(--yel)}
+.rk{font-family:Archivo,sans-serif;font-weight:800;width:3em}
 .big{font-weight:900;font-size:18px}
-.ok{color:var(--acc);font-weight:900}.no{color:var(--red2);font-weight:900}
+.ok{color:var(--yel);font-weight:900}.no{color:var(--mag);font-weight:900}
 .tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--line)}
-.tag.m{background:var(--red);color:#fff}.tag.x{background:var(--acc);color:#fff}.tag.c{background:var(--gold);color:#1a1300}
+.tag.m{background:var(--indigo);color:#fff}.tag.x{background:var(--mag);color:#fff}.tag.c{background:var(--yel);color:#000}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.note{background:var(--card);border-left:6px solid var(--acc);border-radius:10px;padding:12px 14px;margin:12px 0}
-.note.warn{border-color:var(--red)}
+.note{background:var(--card);border-left:6px solid var(--yel);border-radius:10px;padding:12px 14px;margin:12px 0}
+.note.warn{border-color:var(--mag)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:12px 0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.stat b{display:block;font-size:32px;font-weight:900;line-height:1.1}
+.stat b{display:block;font-family:Archivo,sans-serif;font-size:34px;font-weight:800;line-height:1.1}
 .stat span{color:var(--mute);font-size:14px}
+.stat.hot{background:var(--mag);border-color:var(--mag)}.stat.hot span{color:#fff}
 .months{display:flex;flex-wrap:wrap;gap:8px}
 .mo{flex:1 1 70px;text-align:center;border-radius:12px;padding:10px 4px;background:var(--card);border:1px solid var(--line);font-size:14px}
 .mo b{display:block;font-size:20px}
-.mo.y{background:var(--acc);color:#fff;border-color:var(--acc)}.mo.n{border:2px dashed var(--red2)}.mo.f{opacity:.45}
-.hero-p{background:var(--red);color:#fff;border-radius:18px;padding:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+.mo.y{background:var(--indigo);border-color:var(--indigo)}.mo.n{border:2px dashed var(--mag)}.mo.f{opacity:.4}
+.hero-p{background:var(--indigo);border-radius:18px;padding:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;box-shadow:8px 8px 0 var(--mag);margin-bottom:12px}
 .hero-p h1{margin:0}
-.hero-p .tot{font-size:clamp(40px,8vw,72px);font-weight:900;line-height:1}
-.hero-p .tot small{font-size:16px;font-weight:500}
-form.ed{display:grid;gap:10px;background:var(--card);border:2px solid var(--red);border-radius:16px;padding:16px;margin:12px 0}
+.hero-p .tot{font-family:Archivo,sans-serif;font-size:clamp(44px,8vw,76px);font-weight:800;line-height:1;color:var(--yel)}
+.hero-p .tot small{font-size:16px;font-weight:500;color:#fff;font-family:"Noto Sans TC",sans-serif}
+form.ed{display:grid;gap:10px;background:var(--card);border:2px solid var(--mag);border-radius:16px;padding:16px;margin:12px 0}
 form.ed label{display:grid;gap:4px;font-size:14px;font-weight:700}
 .row{display:flex;flex-wrap:wrap;gap:10px}.row>*{flex:1 1 180px}
 .res td{padding:6px 10px}.res input[type=number]{width:5.5em}
 .empty{color:var(--mute);text-align:center;padding:30px 10px;background:var(--card);border-radius:14px;border:1px dashed var(--line)}
-.adm{display:none}body.admin .adm{display:revert}
+.badge{display:inline-block;min-width:22px;padding:0 6px;border-radius:99px;background:var(--yel);color:#000;font-size:12px;font-weight:900;text-align:center;margin-left:4px}
 footer{color:var(--mute);font-size:13px;text-align:center;padding:20px}
-#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700;display:none;z-index:9}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--yel);color:#000;padding:10px 18px;border-radius:99px;font-weight:700;display:none;z-index:9}
 @media(max-width:600px){table{font-size:14px}.podium{gap:8px}.pd{padding:12px 6px}.pd.p1{padding:18px 6px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
-@media(prefers-reduced-motion:no-preference){.pd{transition:transform .15s}.pd:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:no-preference){.pd{transition:transform .15s}.pd:hover{transform:translateY(-3px)}.spin{transform-origin:center;transform-box:fill-box;animation:sp 6s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-</head>
-<body>
-<header>
- <div class="top">
-  <a class="brand" href="#rank"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff"/><path d="M20 6 L25 17 L34 20 L25 23 L20 34 L15 23 L6 20 L15 17Z" fill="#c8102e"/><circle cx="20" cy="20" r="4" fill="#fff"/></svg><span id="teamName">戰隊積分站</span></a>
-  <span id="who"></span>
- </div>
- <nav class="scroll" id="nav">
-  <a href="#rank" data-v="rank">賽季排行</a>
-  <a href="#events" data-v="events">賽事</a>
-  <a href="#champ" data-v="champ">錦標賽</a>
-  <a href="#me" data-v="me">我的積分</a>
-  <a href="#rules" data-v="rules">積分規則</a>
-  <a href="#team" data-v="team" class="adm">隊員管理</a>
- </nav>
-</header>
-<main id="app"><p class="sub">正在讀取戰隊資料…</p></main>
-<footer>僅限戰隊成員使用 · 積分以管理員登錄的成績為準</footer>
-<div id="msg" role="status"></div>
 <script>
 // Firebase 網站設定（這段不是密碼，本來就會公開在網頁上）
 window.FIREBASE_CONFIG = {
@@ -119,14 +111,27 @@ window.FIREBASE_CONFIG = {
 // 網站擁有者的 Gmail（固定是管理員），要和 Firestore 規則裡的一樣
 window.ADMIN_EMAILS = ["mingarnett21@gmail.com"];
 </script>
+</head>
+<body>
+<header>
+ <div class="top">
+  <a class="brand" href="#rank"><svg viewBox="-60 -60 120 120" aria-hidden="true" id="logoSvg"></svg><span><b id="teamName">Xtreme Dash</b><small>戰隊積分站</small></span></a>
+  <span id="who"></span>
+ </div>
+ <div class="zones" id="zones" hidden><a href="#rank" data-z="m">戰隊成員區</a><a href="#admin" data-z="a" class="az">管理員區<span id="reqBadge"></span></a></div>
+ <nav class="scroll" id="nav"></nav>
+</header>
+<main id="app"><p class="sub">正在讀取戰隊資料…</p></main>
+<footer>Xtreme Dash · 僅限戰隊成員使用 · 積分以管理員登錄的成績為準</footer>
+<div id="msg" role="status"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {getFirestore,doc,setDoc,deleteDoc,collection,onSnapshot} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 {
-const DEF={team:"戰隊積分站",monthly:{places:[8,6,4,2],join:0},external:{places:[3,2,1],join:0},championship:{places:[20,14,10,10,5,5,5,5],join:2},qualify:8,extMin:32};
+const DEF={team:"Xtreme Dash",monthly:{places:[8,6,4,2],join:0},external:{places:[3,2,1],join:0},championship:{places:[20,14,10,10,5,5,5,5],join:2},qualify:8,extMin:32};
 const TYPES={monthly:["內部月賽","m"],external:["外部比賽","x"],championship:["錦標賽","c"]};
-const S={state:"checking",allow:{},allowMe:null,email:"",players:{},events:{},members:{},cfg:DEF,me:null,admin:false,db:null,loaded:false,season:null,editEvent:null,editPlayer:null};
+const S={state:"checking",allow:{},allowMe:null,email:"",players:{},events:{},members:{},requests:{},myReq:null,cfg:DEF,me:null,admin:false,loaded:false,season:null,editEvent:null,editPlayer:null};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const app=$("#app");
@@ -138,6 +143,32 @@ const seasonMonths=s=>{const [y,h]=s.split("-");const b=h==="H1"?1:7;return [0,1
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const toast=t=>{const m=$("#msg");m.textContent=t;m.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>m.style.display="none",2600)};
 const cfg=()=>Object.assign({},DEF,S.cfg||{});
+const OWNERS=(window.ADMIN_EMAILS||[]).map(e=>e.toLowerCase());
+
+/* ---------- mascot ---------- */
+function gearPts(n,ro,ri,cx=0,cy=0){const p=[];for(let i=0;i<n*2;i++){const a=Math.PI*i/n-Math.PI/2;const r=i%2?ri:ro;p.push((cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1))}return p.join(" ")}
+function face(cx,cy,s,body,mark){return `<g transform="translate(${cx} ${cy}) scale(${s})">
+ <polygon points="${gearPts(14,50,38,5,5)}" fill="#bfc0d8"/>
+ <polygon points="${gearPts(14,50,38)}" fill="${body}"/>
+ ${mark}
+ <path d="M-30 -4 Q-18 -14 -4 -6 L-6 8 Q-20 12 -30 4Z" fill="#fff"/><path d="M30 -4 Q18 -14 4 -6 L6 8 Q20 12 30 4Z" fill="#fff"/>
+ <circle cx="-12" cy="0" r="5" fill="#000"/><circle cx="12" cy="0" r="5" fill="#000"/>
+ <path d="M-34 -12 L-3 -6 L-3 -2 L-34 -8Z" fill="#000"/><path d="M34 -12 L3 -6 L3 -2 L34 -8Z" fill="#000"/></g>`}
+const MAG_MARK='<path d="M-2 -22 Q14 -30 30 -24 L14 -20 Q24 -14 18 -10 Q6 -18 -2 -14Z" fill="#e0187f"/>';
+const logo=()=>face(0,0,1.1,"#4a45a8",MAG_MARK);
+function heroArt(){return `<svg viewBox="0 0 400 320" role="img" aria-label="兩顆陀螺對撞">
+ <path d="M40 120 Q120 20 250 60" stroke="#55555e" stroke-width="3" fill="none"/>
+ <path d="M300 230 Q360 200 380 150" stroke="#55555e" stroke-width="3" fill="none"/>
+ <g class="spin">${face(140,130,1.55,"#4a45a8",MAG_MARK)}</g>
+ <polygon points="215,150 245,120 240,148 300,110 258,168 330,160 262,190 290,230 245,196 200,250 222,190 160,210 215,175" fill="#ffe600"/>
+ ${face(290,220,1.05,"#8c8c94",'<path d="M-6 -26 Q0 -18 -6 -10 M6 -26 Q0 -18 6 -10" stroke="#2a2a8c" stroke-width="4" fill="none"/>')}
+ <text x="210" y="80" fill="#8c8c94" font-family="Archivo" font-weight="800" font-size="13">IMPACT FORCE</text>
+ <text x="26" y="230" fill="#8c8c94" font-family="Archivo" font-weight="800" font-size="13">BLADE</text>
+ <text x="330" y="290" fill="#8c8c94" font-family="Archivo" font-weight="800" font-size="13">RATCHET</text>
+</svg>`}
+$("#logoSvg").innerHTML=logo();
+
+/* ---------- scoring ---------- */
 function ptsFor(ev,r){const c=cfg();if(ev.type==="external"&&(Number(ev.size)||0)<(Number(c.extMin)||0))return 0;const t=c[ev.type]||{places:[],join:0};if(r.place&&t.places[r.place-1]!=null)return Number(t.places[r.place-1])||0;return Number(t.join)||0}
 const doneEvents=()=>Object.values(S.events).filter(e=>e.status==="done").sort((a,b)=>b.date.localeCompare(a.date));
 const plist=()=>Object.values(S.players).sort((a,b)=>a.name.localeCompare(b.name,"zh-Hant"));
@@ -151,44 +182,104 @@ function standings(season,excludeChamp){
 }
 function monthlyDone(pid,month){return doneEvents().some(e=>e.type==="monthly"&&e.date.startsWith(month)&&(e.results||[]).some(r=>r.p===pid))}
 function seasons(){const s=new Set([seasonOf(today())]);for(const e of Object.values(S.events))s.add(seasonOf(e.date));return [...s].sort().reverse()}
-const myPlayer=()=>S.me&&(S.members[S.me]?.player||S.allowMe?.player)||null;
+const myPlayer=()=>S.me&&(S.allowMe?.player||S.members[S.me]?.player)||null;
 const mySignups=()=>S.me&&S.members[S.me]?.signups||[];
+const pendingReqs=()=>Object.entries(S.requests).filter(([,r])=>r.status==="pending").sort((a,b)=>String(a[1].at).localeCompare(String(b[1].at)));
 
-/* ---------- views ---------- */
+/* ---------- member zone ---------- */
 function vRank(){
  const se=S.season||seasonOf(today());const st=standings(se);const q=cfg().qualify;
  const thisMonth=today().slice(0,7);const heldThisMonth=Object.values(S.events).some(e=>e.type==="monthly"&&e.date.startsWith(thisMonth));
- const opts=["all",...seasons()];
- let h=`<h1>${esc(seasonName(se))}排行</h1><p class="sub">內部月賽、外部比賽與錦標賽的積分合計。${se!=="all"?`前 ${q} 名取得本季錦標賽資格（綠色標記）。`:""}</p>
+ const opts=["all",...seasons()];const lead=st[0];
+ let h=`<section class="hero"><span class="eq" style="right:2%;top:4%">F = m · a = dP/dt</span><span class="eq" style="left:46%;bottom:6%">L = I · ω</span>
+ <div><h1>Angular<br>Velocity</h1><div class="rpm">${esc(seasonName(se))}排行</div>
+ ${lead&&lead.pts>0?`<div class="note" style="max-width:440px"><b>${esc(pname(lead.id))}</b> 以 <b class="ok">${lead.pts} 分</b> 暫居第一${st[1]?`，領先第二名 ${lead.pts-st[1].pts} 分`:""}。</div>`:`<p class="sub">登錄第一場比賽後，排行就會出現在這裡。</p>`}
+ <div class="yun">YUNLIN<small>The Area South Of Zhuoshui River</small></div></div>${heroArt()}</section>
  <div class="bar"><label for="seasonSel" class="sub" style="margin:0">賽季</label><select id="seasonSel">${opts.map(o=>`<option value="${o}"${o===se?" selected":""}>${esc(seasonName(o))}</option>`).join("")}</select>
  <input id="q" type="search" placeholder="搜尋選手" aria-label="搜尋選手" style="flex:1 1 160px;max-width:260px"></div>`;
- if(!heldThisMonth)h+=`<div class="note warn"><b>${thisMonth.replace("-"," 年 ")} 月還沒有內部積分賽。</b> 規定每月至少打一次。<span class="adm"> <a href="#events">建立本月月賽 →</a></span></div>`;
- if(!st.length)return h+`<div class="empty">還沒有隊員。<span class="adm">先到 <a href="#team">隊員管理</a> 新增隊員，再到 <a href="#events">賽事</a> 登錄成績。</span></div>`;
+ if(!heldThisMonth)h+=`<div class="note warn"><b>${Number(thisMonth.slice(5))} 月還沒有內部積分賽。</b> 規定每月至少打一次。</div>`;
+ if(!st.length)return h+`<div class="empty">還沒有隊員資料。</div>`;
  const top=st.slice(0,3);const order=[1,0,2].filter(i=>top[i]);
  h+=`<div class="podium">${order.map(i=>`<a class="pd p${i+1}" href="#p-${top[i].id}"><span class="n">第 ${i+1} 名</span><div class="nm">${esc(pname(top[i].id))}</div><div class="pt">${top[i].pts}<small>分</small></div></a>`).join("")}</div>`;
  h+=`<table class="stack" id="rankT"><thead><tr><th>名次</th><th>選手</th><th class="num">總積分</th><th class="num">月賽</th><th class="num">外部</th><th class="num">錦標賽</th><th class="num">冠軍</th>${se!=="all"?"<th>本月月賽</th>":""}</tr></thead><tbody>`+
  st.map((s,i)=>`<tr class="${se!=="all"&&i<q&&s.pts>0?"q":""}" data-n="${esc(pname(s.id))}"><td class="rk">${i+1}</td><td><a href="#p-${s.id}" class="big">${esc(pname(s.id))}</a>${s.id===myPlayer()?' <span class="tag x">我</span>':""}</td><td class="num big">${s.pts}</td><td class="num">${s.mon}</td><td class="num">${s.ext}</td><td class="num">${s.ch}</td><td class="num">${s.w}</td>${se!=="all"?`<td>${se===seasonOf(today())?(monthlyDone(s.id,thisMonth)?'<span class="ok">已打</span>':'<span class="no">未打</span>'):"—"}</td>`:""}</tr>`).join("")+`</tbody></table>`;
  return h;
 }
-function evRow(e){
+function evRow(e,adm){
  const [tn,tc]=TYPES[e.type]||["?",""];const signed=Object.values(S.members).filter(m=>(m.signups||[]).includes(e.id)).length;
  const mine=mySignups().includes(e.id);
  let h=`<div class="card"><span class="tag ${tc}">${tn}</span> <span class="tag">${e.status==="done"?"已完賽":"報名中"}</span><h3 style="margin-top:8px">${esc(e.name)}</h3><div class="sub" style="margin:0 0 8px">${esc(e.date)}${e.size?" · "+esc(e.size)+" 人":""}${e.note?" · "+esc(e.note):""}${e.type==="external"&&(Number(e.size)||0)<cfg().extMin?` · <span class="no">未達 ${cfg().extMin} 人，不計分</span>`:""}</div>`;
  if(e.status==="done"){const rs=[...(e.results||[])].sort((a,b)=>(a.place||99)-(b.place||99));
-  h+=rs.length?`<ol style="margin:0;padding-left:1.4em">${rs.slice(0,8).map(r=>`<li${r.place?"":' style="list-style:none;margin-left:-1.4em"'}><a href="#p-${r.p}">${esc(pname(r.p))}</a> ${r.place?`第 ${r.place} 名`:"參加"} · <b>+${ptsFor(e,r)}</b></li>`).join("")}</ol>${rs.length>8?`<div class="sub" style="margin:4px 0 0">共 ${rs.length} 人參賽</div>`:""}`:'<div class="sub">沒有成績</div>';
- }else{
-  h+=`<div class="bar" style="margin:4px 0 0"><span>${signed} 人已報名</span>${S.me?`<button class="sm ${mine?"":"pri"}" data-sign="${e.id}">${mine?"取消報名":"我要報名"}</button>`:""}</div>`;
- }
- h+=`<div class="adm" style="margin-top:10px"><button class="sm" data-edit="${e.id}">${e.status==="done"?"修改成績":"登錄成績"}</button> <button class="sm" data-del="${e.id}">刪除</button></div></div>`;
- return h;
+  h+=rs.length?`<ol style="margin:0;padding-left:1.4em">${rs.slice(0,8).map(r=>`<li${r.place?"":' style="list-style:none;margin-left:-1.4em"'}><a href="#p-${r.p}">${esc(pname(r.p))}</a> ${r.place?`第 ${r.place} 名`:"參加"} · <b class="ok">+${ptsFor(e,r)}</b></li>`).join("")}</ol>${rs.length>8?`<div class="sub" style="margin:4px 0 0">共 ${rs.length} 人參賽</div>`:""}`:'<div class="sub">沒有成績</div>';
+ }else if(adm){h+=`<div>${signed} 人已報名</div>`}
+ else{h+=`<div class="bar" style="margin:4px 0 0"><span>${signed} 人已報名</span><button class="sm ${mine?"":"pri"}" data-sign="${e.id}">${mine?"取消報名":"我要報名"}</button></div>`}
+ if(adm)h+=`<div style="margin-top:10px"><button class="sm y" data-edit="${e.id}">${e.status==="done"?"修改成績":"登錄成績"}</button> <button class="sm" data-del="${e.id}">刪除</button></div>`;
+ return h+`</div>`;
 }
 function vEvents(){
  const all=Object.values(S.events).sort((a,b)=>b.date.localeCompare(a.date));const open=all.filter(e=>e.status!=="done"),done=all.filter(e=>e.status==="done");
- let h=`<h1>賽事</h1><p class="sub">每月至少一場內部積分賽；外部比賽打進上位名次也能加分。</p><div class="adm bar"><button class="pri" id="newEv">＋ 新增賽事</button></div>`;
- if(S.editEvent)h+=editForm();
- h+=`<h2>報名中</h2>`+(open.length?`<div class="grid">${open.map(evRow).join("")}</div>`:'<div class="empty">目前沒有開放報名的賽事</div>');
- h+=`<h2>已完賽</h2>`+(done.length?`<div class="grid">${done.map(evRow).join("")}</div>`:'<div class="empty">還沒有完賽紀錄</div>');
+ return `<h1>賽事</h1><p class="sub">每月至少一場內部積分賽；外部比賽 ${cfg().extMin} 人以上打進前三名也能加分。</p>
+ <h2>報名中</h2>`+(open.length?`<div class="grid">${open.map(e=>evRow(e)).join("")}</div>`:'<div class="empty">目前沒有開放報名的賽事</div>')+
+ `<h2>已完賽</h2>`+(done.length?`<div class="grid">${done.map(e=>evRow(e)).join("")}</div>`:'<div class="empty">還沒有完賽紀錄</div>');
+}
+function vChamp(){
+ const se=seasonOf(today());const q=cfg().qualify;const st=standings(se,true).filter(s=>s.pts>0);
+ const ch=Object.values(S.events).filter(e=>e.type==="championship"&&seasonOf(e.date)===se);
+ const end=se.endsWith("H1")?se.slice(0,4)+" 年 6 月":se.slice(0,4)+" 年 12 月";
+ let h=`<h1>${esc(seasonName(se))}錦標賽</h1><p class="sub">每半年一次，於 ${end} 舉行。依本季月賽與外部比賽積分，前 ${q} 名取得資格。</p>`;
+ h+=ch.length?`<div class="grid">${ch.map(e=>evRow(e)).join("")}</div>`:`<div class="note">本季錦標賽尚未公布。</div>`;
+ h+=`<h2>目前晉級名單</h2>`+(st.length?`<table class="stack"><thead><tr><th>序</th><th>選手</th><th class="num">本季積分</th><th>狀態</th></tr></thead><tbody>${st.map((s,i)=>`<tr class="${i<q?"q":""}"><td class="rk">${i+1}</td><td><a href="#p-${s.id}" class="big">${esc(pname(s.id))}</a></td><td class="num big">${s.pts}</td><td>${i<q?'<span class="ok">晉級</span>':i<q+3?"候補":"—"}</td></tr>`).join("")}</tbody></table>`:'<div class="empty">本季還沒有積分紀錄</div>');
  return h;
+}
+function vPlayer(id){
+ const p=S.players[id];if(!p)return `<div class="empty">找不到這位選手。<a href="#rank">回排行榜</a></div>`;
+ const se=seasonOf(today());const st=standings(se);const idx=st.findIndex(s=>s.id===id);const s=st[idx]||{pts:0,mon:0,ext:0,ch:0,n:0,w:0,podium:0};
+ const all=standings("all").find(x=>x.id===id)||{pts:0};
+ const nowM=today().slice(0,7);
+ const hist=doneEvents().flatMap(e=>(e.results||[]).filter(r=>r.p===id).map(r=>({e,r})));
+ const isMe=myPlayer()===id;const q=cfg().qualify;
+ let h=`<div class="hero-p"><div class="mini"><svg viewBox="-60 -60 120 120" aria-hidden="true">${logo()}</svg><div><div style="font-weight:700;opacity:.85">${isMe?"我的積分":"選手個人頁"} · ${esc(seasonName(se))}</div><h1>${esc(p.name)}</h1><div>${idx>=0?`本季第 ${idx+1} 名${idx<q&&s.pts>0?" · 錦標賽晉級圈內":""}`:"本季尚無排名"}</div></div></div><div class="tot">${s.pts}<small> 本季積分</small></div></div>`;
+ if(!isMe&&!S.allowMe?.player)h+=`<div class="bar"><button class="sm" id="claim" data-p="${id}">這是我，設為「我的積分」</button></div>`;
+ h+=`<div class="stats"><div class="stat"><b>${s.mon}</b><span>月賽積分</span></div><div class="stat"><b>${s.ext}</b><span>外部比賽加分</span></div><div class="stat"><b>${s.ch}</b><span>錦標賽積分</span></div><div class="stat"><b>${s.w}</b><span>本季冠軍次數</span></div><div class="stat hot"><b>${all.pts}</b><span>生涯累積積分</span></div></div>`;
+ h+=`<h2>本季月賽出席</h2><p class="sub">每月至少參加一次內部積分賽。</p><div class="months">${seasonMonths(se).map(m=>{const f=m>nowM;const ok=monthlyDone(id,m);return `<div class="mo ${f?"f":ok?"y":"n"}"><b>${Number(m.slice(5))} 月</b>${f?"未到":ok?"已打":"缺席"}</div>`}).join("")}</div>`;
+ h+=`<h2>比賽紀錄</h2>`+(hist.length?`<table class="stack"><thead><tr><th>日期</th><th>賽事</th><th>類型</th><th>名次</th><th class="num">積分</th></tr></thead><tbody>${hist.map(({e,r})=>`<tr><td>${esc(e.date)}</td><td>${esc(e.name)}</td><td><span class="tag ${TYPES[e.type]?.[1]||""}">${TYPES[e.type]?.[0]||""}</span></td><td>${r.place?"第 "+r.place+" 名":"參加"}</td><td class="num big">+${ptsFor(e,r)}</td></tr>`).join("")}</tbody></table>`:'<div class="empty">還沒有比賽紀錄</div>');
+ return h;
+}
+function vMe(){
+ const id=myPlayer();if(id&&S.players[id])return vPlayer(id);
+ return `<h1>我的積分</h1><p class="sub">選擇你在戰隊裡的名字，之後點「我的積分」就會直接看到自己的頁面。</p>
+ <div class="bar"><select id="pick"><option value="">選擇我的名字…</option>${plist().filter(p=>p.active!==false).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select><button class="pri" id="pickGo">確定</button></div>`;
+}
+function rulesTable(){const c=cfg();const row=k=>{const t=c[k];return `<tr><td><span class="tag ${TYPES[k][1]}">${TYPES[k][0]}</span></td>${[0,1,2,3].map(i=>`<td class="num big">${t.places[i]??"—"}</td>`).join("")}<td class="num">${t.join||"—"}</td></tr>`};
+ return `<table class="stack"><thead><tr><th>賽事</th><th class="num">冠軍</th><th class="num">亞軍</th><th class="num">季軍</th><th class="num">殿軍</th><th class="num">參加</th></tr></thead><tbody>${row("monthly")}${row("external")}${row("championship")}</tbody></table>`}
+function vRules(){
+ const c=cfg();
+ return `<h1>積分規則</h1><p class="sub">賽季每半年一輪（1–6 月、7–12 月），每季結束前舉行錦標賽。</p>${rulesTable()}
+ <div class="grid" style="margin-top:16px">
+ <div class="card"><h3>每月內部積分賽</h3>每位隊員每月至少參加一場。排行榜與個人頁會標出當月是否已打。</div>
+ <div class="card"><h3>外部比賽加分</h3>參加戰隊以外、${c.extMin} 人以上的比賽，打進前三名即可加分，由管理員登錄。</div>
+ <div class="card"><h3>半年錦標賽</h3>依本季月賽與外部比賽積分排序，前 ${c.qualify} 名晉級。錦標賽成績也計入本季積分。</div>
+ <div class="card"><h3>同分怎麼排</h3>先比冠軍次數，再比前三名次數。</div></div>`;
+}
+
+/* ---------- admin zone ---------- */
+function vAdmin(){
+ const thisMonth=today().slice(0,7);const held=Object.values(S.events).some(e=>e.type==="monthly"&&e.date.startsWith(thisMonth));
+ const pend=pendingReqs().length;const open=Object.values(S.events).filter(e=>e.status!=="done").length;
+ const se=seasonOf(today());const ch=Object.values(S.events).some(e=>e.type==="championship"&&seasonOf(e.date)===se);
+ return `<h1>管理員區</h1><p class="sub">審核加入申請、登錄比賽成績、管理隊員與規則。這一區只有管理員看得到。</p>
+ <div class="stats"><a class="stat ${pend?"hot":""}" href="#admin-team" style="text-decoration:none"><b>${pend}</b><span>待審核的加入申請</span></a>
+ <a class="stat" href="#admin-events" style="text-decoration:none"><b>${open}</b><span>報名中、待登錄成績的賽事</span></a>
+ <div class="stat"><b>${plist().filter(p=>p.active!==false).length}</b><span>在隊隊員</span></div>
+ <div class="stat"><b>${Object.keys(S.allow).length}</b><span>白名單 Gmail</span></div></div>
+ ${held?"":`<div class="note warn"><b>${Number(thisMonth.slice(5))} 月還沒有內部積分賽。</b> <a href="#admin-events">建立本月月賽 →</a></div>`}
+ ${ch?"":`<div class="note">本季錦標賽還沒建立。到 <a href="#admin-events">賽事與成績</a> 新增一場類型為「錦標賽」的賽事。</div>`}`;
+}
+function vAdminEvents(){
+ const all=Object.values(S.events).sort((a,b)=>b.date.localeCompare(a.date));
+ return `<h1>賽事與成績</h1><p class="sub">建立賽事讓隊員報名；比完後按「登錄成績」填名次，狀態設為已完賽才會計入積分。</p>
+ <div class="bar"><button class="pri" id="newEv">＋ 新增賽事</button></div>${S.editEvent?editForm():""}
+ ${all.length?`<div class="grid">${all.map(e=>evRow(e,true)).join("")}</div>`:'<div class="empty">還沒有賽事</div>'}`;
 }
 function editForm(){
  const e=S.editEvent;const signed=new Set(Object.values(S.members).filter(m=>(m.signups||[]).includes(e.id)).map(m=>m.player).filter(Boolean));
@@ -202,104 +293,97 @@ function editForm(){
  <label>參賽人數（外部比賽須達 ${cfg().extMin} 人以上才計分）<input type="number" min="0" name="size" value="${esc(e.size||"")}"></label>
  <label>賽事名稱<input name="name" required value="${esc(e.name)}" placeholder="例如：12 月內部積分賽"></label>
  <label>備註（地點、外部賽主辦等）<input name="note" value="${esc(e.note||"")}"></label>
- <div><b style="font-size:14px">成績</b><div class="sub" style="margin:2px 0 6px;font-size:14px">勾選有參賽的隊員；有名次就填數字，沒填名次算「參加」。外部比賽只需登錄有打進上位的隊員。</div>
+ <div><b style="font-size:14px">成績</b><div class="sub" style="margin:2px 0 6px;font-size:14px">勾選有參賽的隊員；有名次就填數字，沒填名次算「參加」。外部比賽只需登錄打進前三名的隊員。</div>
  ${rows?`<div class="scroll"><table class="res"><thead><tr><th>參賽</th><th>隊員</th><th>名次</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="empty">請先新增隊員</div>'}</div>
  <div class="bar"><button class="pri" type="submit">儲存</button><button type="button" id="cancelEv">取消</button></div></form>`;
 }
-function vChamp(){
- const se=seasonOf(today());const q=cfg().qualify;const st=standings(se,true).filter(s=>s.pts>0);
- const ch=Object.values(S.events).filter(e=>e.type==="championship"&&seasonOf(e.date)===se);
- const end=se.endsWith("H1")?se.slice(0,4)+" 年 6 月":se.slice(0,4)+" 年 12 月";
- let h=`<h1>${esc(seasonName(se))}錦標賽</h1><p class="sub">每半年一次，於 ${end} 舉行。依本季月賽與外部比賽積分，前 ${q} 名取得資格。</p>`;
- h+=ch.length?`<div class="grid">${ch.map(evRow).join("")}</div>`:`<div class="note">本季錦標賽尚未建立。<span class="adm"> 到 <a href="#events">賽事</a> 新增一場類型為「錦標賽」的賽事。</span></div>`;
- h+=`<h2>目前晉級名單</h2>`+(st.length?`<table class="stack"><thead><tr><th>序</th><th>選手</th><th class="num">本季積分</th><th>狀態</th></tr></thead><tbody>${st.map((s,i)=>`<tr class="${i<q?"q":""}"><td class="rk">${i+1}</td><td><a href="#p-${s.id}" class="big">${esc(pname(s.id))}</a></td><td class="num big">${s.pts}</td><td>${i<q?'<span class="ok">晉級</span>':i<q+3?"候補":"—"}</td></tr>`).join("")}</tbody></table>`:'<div class="empty">本季還沒有積分紀錄</div>');
- return h;
-}
-function vPlayer(id){
- const p=S.players[id];if(!p)return `<div class="empty">找不到這位選手。<a href="#rank">回排行榜</a></div>`;
- const se=seasonOf(today());const st=standings(se);const idx=st.findIndex(s=>s.id===id);const s=st[idx]||{pts:0,mon:0,ext:0,ch:0,n:0,w:0,podium:0};
- const all=standings("all").find(x=>x.id===id)||{pts:0};
- const nowM=today().slice(0,7);
- const hist=doneEvents().flatMap(e=>(e.results||[]).filter(r=>r.p===id).map(r=>({e,r})));
- const isMe=myPlayer()===id;const q=cfg().qualify;
- let h=`<div class="hero-p"><div><div style="font-weight:700;opacity:.85">${isMe?"我的積分":"選手個人頁"} · ${esc(seasonName(se))}</div><h1>${esc(p.name)}</h1><div>${idx>=0?`本季第 ${idx+1} 名${idx<q&&s.pts>0?" · 錦標賽晉級圈內":""}`:"本季尚無排名"}</div></div><div class="tot">${s.pts}<small> 本季積分</small></div></div>`;
- if(S.me&&!isMe)h+=`<div class="bar"><button class="sm" id="claim" data-p="${id}">這是我，設為「我的積分」</button></div>`;
- h+=`<div class="stats"><div class="stat"><b>${s.mon}</b><span>月賽積分</span></div><div class="stat"><b>${s.ext}</b><span>外部比賽加分</span></div><div class="stat"><b>${s.ch}</b><span>錦標賽積分</span></div><div class="stat"><b>${s.w}</b><span>本季冠軍次數</span></div><div class="stat"><b>${all.pts}</b><span>生涯累積積分</span></div></div>`;
- h+=`<h2>本季月賽出席</h2><p class="sub">每月至少參加一次內部積分賽。</p><div class="months">${seasonMonths(se).map(m=>{const f=m>nowM;const ok=monthlyDone(id,m);return `<div class="mo ${f?"f":ok?"y":"n"}"><b>${Number(m.slice(5))} 月</b>${f?"未到":ok?"已打":"缺席"}</div>`}).join("")}</div>`;
- h+=`<h2>比賽紀錄</h2>`+(hist.length?`<table class="stack"><thead><tr><th>日期</th><th>賽事</th><th>類型</th><th>名次</th><th class="num">積分</th></tr></thead><tbody>${hist.map(({e,r})=>`<tr><td>${esc(e.date)}</td><td>${esc(e.name)}</td><td><span class="tag ${TYPES[e.type]?.[1]||""}">${TYPES[e.type]?.[0]||""}</span></td><td>${r.place?"第 "+r.place+" 名":"參加"}</td><td class="num big">+${ptsFor(e,r)}</td></tr>`).join("")}</tbody></table>`:'<div class="empty">還沒有比賽紀錄</div>');
- return h;
-}
-function vMe(){
- const id=myPlayer();if(id&&S.players[id])return vPlayer(id);
- if(!S.me)return `<h1>我的積分</h1><div class="empty">請先登入。</div>`;
- return `<h1>我的積分</h1><p class="sub">選擇你在戰隊裡的名字，之後點「我的積分」就會直接看到自己的頁面。</p>
- <div class="bar"><select id="pick"><option value="">選擇我的名字…</option>${plist().filter(p=>p.active!==false).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select><button class="pri" id="pickGo">確定</button></div>
- <p class="sub">名單裡沒有你？請管理員先把你加入隊員名單。</p>`;
-}
-function vRules(){
- const c=cfg();const tbl=(k)=>{const t=c[k];return `<tr><td><span class="tag ${TYPES[k][1]}">${TYPES[k][0]}</span></td>${[0,1,2,3].map(i=>`<td class="num big">${t.places[i]??0}</td>`).join("")}<td class="num">${t.places.length>4?t.places[4]:"—"}</td><td class="num">${t.join}</td></tr>`};
- let h=`<h1>積分規則</h1><p class="sub">賽季每半年一輪（1–6 月、7–12 月），每季結束前舉行錦標賽。</p>
- <table class="stack"><thead><tr><th>賽事</th><th class="num">冠軍</th><th class="num">亞軍</th><th class="num">季軍</th><th class="num">殿軍</th><th class="num">5–8 名</th><th class="num">參加</th></tr></thead><tbody>${tbl("monthly")}${tbl("external")}${tbl("championship")}</tbody></table>
- <div class="grid" style="margin-top:16px">
- <div class="card"><h3>每月內部積分賽</h3>每位隊員每月至少參加一場。排行榜與個人頁會標出當月是否已打。</div>
- <div class="card"><h3>外部比賽加分</h3>參加戰隊以外、${c.extMin} 人以上的比賽，打進前三名即可加分，由管理員登錄。人數不足或只參加沒有名次都不加分。</div>
- <div class="card"><h3>半年錦標賽</h3>依本季月賽與外部比賽積分排序，前 ${c.qualify} 名晉級。錦標賽成績也計入本季積分。</div>
- <div class="card"><h3>同分怎麼排</h3>先比冠軍次數，再比前三名次數。</div></div>`;
- h+=`<form class="ed adm" id="cfgForm"><h3>調整規則（管理員）</h3>
- <label>戰隊網站名稱<input name="team" value="${esc(c.team)}"></label>
- ${Object.keys(TYPES).map(k=>`<div class="row"><label>${TYPES[k][0]}：各名次積分（用逗號分隔）<input name="${k}_p" value="${esc(c[k].places.join(","))}"></label><label>${TYPES[k][0]}：參加分<input type="number" min="0" name="${k}_j" value="${esc(c[k].join)}"></label></div>`).join("")}
- <label>外部比賽最低計分人數<input type="number" min="0" name="extMin" value="${esc(c.extMin)}"></label>
- <label>錦標賽晉級人數<input type="number" min="1" name="qualify" value="${esc(c.qualify)}"></label>
- <div class="bar"><button class="pri" type="submit">儲存規則</button></div></form>`;
- return h;
-}
-function vTeam(){
- if(!S.admin)return `<div class="empty">只有管理員能管理隊員。</div>`;
- const bound={};for(const m of Object.values(S.members))if(m.player)bound[m.player]=(bound[m.player]||0)+1;
- return `<h1>隊員管理</h1><p class="sub">只有名單上的隊員會出現在排行榜。只有白名單上的 Gmail 能登入看資料。</p>
- <form class="ed" id="plForm"><div class="row"><label>新增隊員名稱<input name="name" required placeholder="選手暱稱"></label><label>隊員的 Gmail（加入白名單，可之後再填）<input name="email" type="email" placeholder="name@gmail.com"></label></div><div class="bar"><button class="pri" type="submit">＋ 加入隊員</button></div></form>
- ${plist().length?`<table class="stack"><thead><tr><th>隊員</th><th>狀態</th><th>已綁定帳號</th><th>操作</th></tr></thead><tbody>${plist().map(p=>`<tr><td><a href="#p-${p.id}" class="big">${esc(p.name)}</a></td><td>${p.active===false?"已離隊":"在隊"}</td><td>${bound[p.id]?"是":"否"}</td><td><button class="sm" data-ren="${p.id}">改名</button> <button class="sm" data-act="${p.id}">${p.active===false?"恢復":"設為離隊"}</button></td></tr>`).join("")}</tbody></table>`:'<div class="empty">還沒有隊員</div>'}
- <h2>登入白名單</h2><p class="sub">只有這些 Gmail 能登入。設為管理員的人可以登錄成績、改規則。${OWNERS.length?"網站擁有者："+esc(OWNERS.join("、"))+"（固定為管理員）":""}</p>
+function vAdminTeam(){
+ const pend=pendingReqs();const byPlayer={};for(const [em,a] of Object.entries(S.allow))if(a.player)byPlayer[a.player]=em;
+ return `<h1>隊員與申請</h1><p class="sub">新隊員用 Google 登入網站後會送出加入申請，核准後才看得到資料。外部人員沒有核准就什麼都看不到。</p>
+ <h2>待審核申請${pend.length?` <span class="badge">${pend.length}</span>`:""}</h2>
+ ${pend.length?`<table class="stack"><thead><tr><th>申請名稱</th><th>Gmail</th><th>申請時間</th><th>對應隊員</th><th>操作</th></tr></thead><tbody>${pend.map(([uid,r])=>`<tr><td class="big">${esc(r.name)}</td><td>${esc(r.email)}</td><td>${esc(String(r.at||"").slice(0,16).replace("T"," "))}</td><td><select data-rqp="${esc(uid)}" aria-label="對應隊員"><option value="">新增為新隊員</option>${plist().filter(p=>!byPlayer[p.id]).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></td><td><button class="sm pri" data-ok="${esc(uid)}">核准</button> <button class="sm" data-no="${esc(uid)}">拒絕</button></td></tr>`).join("")}</tbody></table>`:'<div class="empty">目前沒有待審核的申請</div>'}
+ <h2>隊員名單</h2>
+ <form class="ed" id="plForm"><div class="row"><label>新增隊員名稱<input name="name" required placeholder="選手暱稱"></label><label>隊員的 Gmail（可之後再填）<input name="email" type="email" placeholder="name@gmail.com"></label></div><div class="bar"><button class="pri" type="submit">＋ 加入隊員</button></div></form>
+ ${plist().length?`<table class="stack"><thead><tr><th>隊員</th><th>狀態</th><th>登入 Gmail</th><th>操作</th></tr></thead><tbody>${plist().map(p=>`<tr><td><a href="#p-${p.id}" class="big">${esc(p.name)}</a></td><td>${p.active===false?"已離隊":"在隊"}</td><td>${byPlayer[p.id]?esc(byPlayer[p.id]):"—"}</td><td><button class="sm" data-ren="${p.id}">改名</button> <button class="sm" data-act="${p.id}">${p.active===false?"恢復":"設為離隊"}</button></td></tr>`).join("")}</tbody></table>`:'<div class="empty">還沒有隊員</div>'}
+ ${S.editPlayer?`<form class="ed" id="renForm"><label>新名稱<input name="name" required value="${esc(S.players[S.editPlayer]?.name)}"></label><div class="bar"><button class="pri" type="submit">儲存</button><button type="button" id="renCancel">取消</button></div></form>`:""}
+ <h2>登入白名單</h2><p class="sub">只有這些 Gmail 能進網站。管理員可以登錄成績、改規則。網站擁有者：${esc(OWNERS.join("、"))}（固定為管理員）。</p>
  <form class="ed" id="alForm"><div class="row"><label>Gmail<input name="email" type="email" required placeholder="name@gmail.com"></label><label>對應隊員<select name="player"><option value="">（不指定）</option>${plist().map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></label></div><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="admin"> 設為管理員</label><div class="bar"><button class="pri" type="submit">＋ 加入白名單</button></div></form>
- ${Object.keys(S.allow).length?`<table class="stack"><thead><tr><th>Gmail</th><th>對應隊員</th><th>身分</th><th>操作</th></tr></thead><tbody>${Object.entries(S.allow).sort().map(([em,a])=>`<tr><td>${esc(em)}</td><td>${a.player?esc(pname(a.player)):"—"}</td><td>${a.admin?"管理員":"隊員"}</td><td><button class="sm" data-adm="${esc(em)}">${a.admin?"取消管理員":"設為管理員"}</button> <button class="sm" data-rm="${esc(em)}">移除</button></td></tr>`).join("")}</tbody></table>`:'<div class="empty">白名單還是空的</div>'}
- ${S.editPlayer?`<form class="ed" id="renForm"><label>新名稱<input name="name" required value="${esc(S.players[S.editPlayer]?.name)}"></label><div class="bar"><button class="pri" type="submit">儲存</button><button type="button" id="renCancel">取消</button></div></form>`:""}`;
+ ${Object.keys(S.allow).length?`<table class="stack"><thead><tr><th>Gmail</th><th>對應隊員</th><th>身分</th><th>操作</th></tr></thead><tbody>${Object.entries(S.allow).sort().map(([em,a])=>`<tr><td>${esc(em)}</td><td>${a.player?esc(pname(a.player)):"—"}</td><td>${a.admin?"管理員":"隊員"}</td><td><button class="sm" data-adm="${esc(em)}">${a.admin?"取消管理員":"設為管理員"}</button> <button class="sm" data-rm="${esc(em)}">移除</button></td></tr>`).join("")}</tbody></table>`:'<div class="empty">白名單還是空的</div>'}`;
 }
+function vAdminRules(){
+ const c=cfg();
+ return `<h1>規則設定</h1><p class="sub">改完按儲存，排行榜和個人頁會立刻重新計算。</p>${rulesTable()}
+ <form class="ed" id="cfgForm">
+ <label>戰隊名稱<input name="team" value="${esc(c.team)}"></label>
+ ${Object.keys(TYPES).map(k=>`<div class="row"><label>${TYPES[k][0]}：各名次積分（用逗號分隔）<input name="${k}_p" value="${esc(c[k].places.join(","))}"></label><label>${TYPES[k][0]}：參加分<input type="number" min="0" name="${k}_j" value="${esc(c[k].join)}"></label></div>`).join("")}
+ <div class="row"><label>外部比賽最低計分人數<input type="number" min="0" name="extMin" value="${esc(c.extMin)}"></label><label>錦標賽晉級人數<input type="number" min="1" name="qualify" value="${esc(c.qualify)}"></label></div>
+ <div class="bar"><button class="pri" type="submit">儲存規則</button></div></form>`;
+}
+
+/* ---------- gate screens ---------- */
+function vLogin(){return `<section class="hero"><div><h1>Xtreme<br>Dash</h1><div class="rpm">ω = 17426 RPM · 戰隊成員專用</div>
+ <p>用 Google 帳號登入。第一次登入的隊員會送出加入申請，管理員核准後就能看到積分。</p>
+ <div class="bar"><button class="y" id="loginBtn">用 Google 登入</button></div>
+ <div class="yun">YUNLIN<small>The Area South Of Zhuoshui River</small></div></div>${heroArt()}</section>`}
+function vApply(){
+ const r=S.myReq;
+ if(r&&r.status==="pending")return `<div class="hero-p"><div><h1>申請已送出</h1><p style="margin:8px 0 0">${esc(r.name)}（${esc(S.email)}），請等管理員核准。核准後這一頁會自動打開。</p></div></div>`;
+ return `<h1>申請加入戰隊</h1><p class="sub">${esc(S.email)} 還不是戰隊成員。${r&&r.status==="rejected"?'<span class="no">上次的申請沒有通過，有問題請直接找管理員。</span>':"填寫你在戰隊裡的名字送出申請，管理員核准後就能使用。"}</p>
+ <form class="ed" id="applyForm"><label>你在戰隊裡的名字<input name="name" required maxlength="30" placeholder="選手暱稱"></label><div class="bar"><button class="pri" type="submit">送出申請</button></div></form>`;
+}
+
+/* ---------- router ---------- */
+const MNAV=[["rank","賽季排行"],["events","賽事報名"],["champ","錦標賽"],["me","我的積分"],["rules","積分規則"]];
+const ANAV=[["admin","總覽"],["admin-events","賽事與成績"],["admin-team","隊員與申請"],["admin-rules","規則設定"]];
 function render(){
- const hsh=location.hash.slice(1)||"rank";const v=hsh.startsWith("p-")?"p":hsh;
- document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v||(v==="p"&&a.dataset.v==="me"&&hsh==="p-"+myPlayer())));
+ const hsh=location.hash.slice(1)||"rank";const inAdmin=hsh.startsWith("admin");
  $("#teamName").textContent=cfg().team||DEF.team;
+ const ok=S.state==="in"&&S.loaded;
+ $("#zones").hidden=!(ok&&S.admin);
+ document.querySelectorAll("#zones a").forEach(a=>a.classList.toggle("on",(a.dataset.z==="a")===inAdmin));
+ const pend=pendingReqs().length;$("#reqBadge").innerHTML=S.admin&&pend?`<span class="badge">${pend}</span>`:"";
+ const navs=ok?(inAdmin&&S.admin?ANAV:MNAV):[];
+ $("#nav").innerHTML=navs.map(([k,n])=>`<a href="#${k}" class="${k===hsh||(hsh.startsWith("p-")&&k==="me"&&hsh==="p-"+myPlayer())?"on":""}">${n}${k==="admin-team"&&pend?`<span class="badge">${pend}</span>`:""}</a>`).join("");
+ if(S.state==="noconfig"){app.innerHTML=`<div class="empty">網站的 Firebase 設定有問題。</div>`;return}
+ if(S.state==="out"){app.innerHTML=vLogin();return}
+ if(S.state==="apply"){app.innerHTML=vApply();return}
+ if(!ok){app.innerHTML=`<p class="sub">正在讀取戰隊資料…</p>`;return}
  const keep=document.activeElement?.id;
- if(S.state==="noconfig"){app.innerHTML=`<div class="empty">網站還沒設定 Firebase，請檢查 config.js。</div>`;return}
- if(S.state==="out"){app.innerHTML=`<div class="hero-p" style="margin-top:10px"><div><h1>${esc(cfg().team||DEF.team)}</h1><p style="margin:8px 0 0">戰隊成員專用。請用已加入白名單的 Google 帳號登入。</p></div><button class="pri" id="loginBtn" style="background:#fff;color:var(--red);border-color:#fff">用 Google 登入</button></div>`;return}
- if(S.state==="denied"){app.innerHTML=`<div class="empty"><b>${esc(S.email)}</b> 不在戰隊白名單上。<br>請把這個 Email 告訴管理員，加入後重新整理即可。</div>`;return}
- if(S.state!=="in"||!S.loaded){app.innerHTML=`<p class="sub">正在讀取戰隊資料…</p>`;return}
- app.innerHTML=v==="p"?vPlayer(hsh.slice(2)):v==="events"?vEvents():v==="champ"?vChamp():v==="me"?vMe():v==="rules"?vRules():v==="team"?vTeam():vRank();
+ if(inAdmin&&!S.admin){app.innerHTML=`<div class="empty">管理員區只有管理員能進入。</div>`;return}
+ app.innerHTML=hsh.startsWith("p-")?vPlayer(hsh.slice(2)):({events:vEvents,champ:vChamp,me:vMe,rules:vRules,admin:vAdmin,"admin-events":vAdminEvents,"admin-team":vAdminTeam,"admin-rules":vAdminRules}[hsh]||vRank)();
  if(keep&&document.getElementById(keep))document.getElementById(keep).focus();
 }
+
 /* ---------- actions ---------- */
-async function w(fn,ok){try{await fn();if(ok)toast(ok)}catch(e){console.error(e);toast("儲存失敗："+(e?.message||"沒有權限"))}}
+async function w(fn,ok){try{await fn();if(ok)toast(ok)}catch(e){console.error(e);toast("儲存失敗："+(e?.code==="permission-denied"?"沒有權限":e?.message||"未知錯誤"))}}
 app.addEventListener("change",e=>{if(e.target.id==="seasonSel"){S.season=e.target.value;render()}});
 app.addEventListener("input",e=>{if(e.target.id==="q"){const t=e.target.value.trim();document.querySelectorAll("#rankT tbody tr").forEach(r=>r.style.display=!t||r.dataset.n.includes(t)?"":"none")}
  if(e.target.dataset.rk&&e.target.value){const c=app.querySelector(`[data-rp="${e.target.dataset.rk}"]`);if(c)c.checked=true}});
 app.addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(b.id==="loginBtn"){login();return}
  if(b.id==="newEv"){const t=today();S.editEvent={_new:true,id:nid(),type:"monthly",date:t,status:"open",name:Number(t.slice(5,7))+" 月內部積分賽",results:[]};render();return}
  if(b.id==="cancelEv"){S.editEvent=null;render();return}
  if(d.edit){S.editEvent=JSON.parse(JSON.stringify(S.events[d.edit]));if(S.editEvent.status!=="done")S.editEvent.status="done";render();$("#evForm")?.scrollIntoView({behavior:"smooth"});return}
- if(d.del){if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="再按一次確認刪除";return}await w(()=>S.db.doc("events/"+d.del).delete(),"已刪除");return}
+ if(d.del){if(d.c!=="1"){d.c="1";b.textContent="再按一次確認刪除";return}await w(()=>S.db.doc("events/"+d.del).delete(),"已刪除");return}
  if(d.sign){const m=S.members[S.me]||{};const cur=new Set(m.signups||[]);cur.has(d.sign)?cur.delete(d.sign):cur.add(d.sign);
-  if(!m.player&&cur.has(d.sign))toast("記得到「我的積分」選擇自己的名字，管理員才知道你是誰");
-  await w(()=>S.db.doc("members/"+S.me).set({player:m.player||null,signups:[...cur]}),cur.has(d.sign)?"已報名":"已取消報名");return}
+  await w(()=>S.db.doc("members/"+S.me).set({player:myPlayer(),signups:[...cur]}),cur.has(d.sign)?"已報名":"已取消報名");return}
  if(b.id==="claim"){const m=S.members[S.me]||{};await w(()=>S.db.doc("members/"+S.me).set({player:d.p,signups:m.signups||[]}),"已設為我的積分");return}
  if(b.id==="pickGo"){const v=$("#pick").value;if(!v)return;const m=S.members[S.me]||{};await w(()=>S.db.doc("members/"+S.me).set({player:v,signups:m.signups||[]}),"已綁定");return}
- if(d.adm){const a=S.allow[d.adm]||{};await w(()=>S.db.doc("allow/"+d.adm).set({...a,admin:!a.admin}),"已更新");return}
- if(d.rm){if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="再按一次確認移除";return}await w(()=>S.db.doc("allow/"+d.rm).delete(),"已移除");return}
  if(d.ren){S.editPlayer=d.ren;render();return}
  if(b.id==="renCancel"){S.editPlayer=null;render();return}
  if(d.act){const p=S.players[d.act];await w(()=>S.db.doc("players/"+p.id).set({...p,active:p.active===false}),"已更新");return}
+ if(d.adm){const a=S.allow[d.adm]||{};await w(()=>S.db.doc("allow/"+d.adm).set({...a,admin:!a.admin}),"已更新");return}
+ if(d.rm){if(d.c!=="1"){d.c="1";b.textContent="再按一次確認移除";return}await w(()=>S.db.doc("allow/"+d.rm).delete(),"已移除");return}
+ if(d.ok){const r=S.requests[d.ok];if(!r)return;let pid=app.querySelector(`[data-rqp="${CSS.escape(d.ok)}"]`)?.value||"";
+  await w(async()=>{if(!pid){pid=nid();await S.db.doc("players/"+pid).set({id:pid,name:r.name,active:true,joined:today()})}
+   await S.db.doc("allow/"+r.email).set({...(S.allow[r.email]||{}),player:pid,admin:!!S.allow[r.email]?.admin});
+   await S.db.doc("requests/"+d.ok).set({...r,status:"approved"})},"已核准 "+r.name);return}
+ if(d.no){const r=S.requests[d.no];if(d.c!=="1"){d.c="1";b.textContent="再按一次確認拒絕";return}await w(()=>S.db.doc("requests/"+d.no).set({...r,status:"rejected"}),"已拒絕");return}
 });
 app.addEventListener("submit",async e=>{
  e.preventDefault();const f=e.target;const fd=new FormData(f);
+ if(f.id==="applyForm"){const name=fd.get("name").trim();if(!name)return;await w(()=>S.db.doc("requests/"+S.me).set({name,email:S.email,status:"pending",at:new Date().toISOString()}),"申請已送出");return}
  if(f.id==="evForm"){const ev=S.editEvent;const results=[];
   app.querySelectorAll("[data-rp]").forEach(c=>{if(c.checked){const pl=Number(app.querySelector(`[data-rk="${c.dataset.rp}"]`).value)||null;results.push({p:c.dataset.rp,place:pl})}});
   const doc={id:ev.id,type:fd.get("type"),date:fd.get("date"),status:fd.get("status"),name:fd.get("name").trim(),note:fd.get("note").trim(),size:Number(fd.get("size"))||null,results};
@@ -311,39 +395,46 @@ app.addEventListener("submit",async e=>{
   const c={team:fd.get("team").trim()||DEF.team,qualify:Number(fd.get("qualify"))||8,extMin:Number(fd.get("extMin"))||0};for(const k of Object.keys(TYPES))c[k]={places:num(fd.get(k+"_p")),join:Number(fd.get(k+"_j"))||0};
   await w(()=>S.db.doc("config/rules").set(c),"規則已更新");return}
 });
-addEventListener("hashchange",()=>{render();scrollTo(0,0)});
+addEventListener("hashchange",()=>{S.editEvent=null;render();scrollTo(0,0)});
+
 /* ---------- data (Firebase) ---------- */
-const OWNERS=(window.ADMIN_EMAILS||[]).map(e=>e.toLowerCase());
-let fsdb=null,auth=null,subs=[];
+let fsdb=null,auth=null;const subs=[],gate=[];
 try{const fb=initializeApp(window.FIREBASE_CONFIG);auth=getAuth(fb);fsdb=getFirestore(fb)}catch(e){console.error(e);S.state="noconfig"}
 const wrapDoc=s=>({exists:s.exists(),data:()=>s.data()});
 S.db={doc:p=>({set:d=>setDoc(doc(fsdb,p),d),delete:()=>deleteDoc(doc(fsdb,p)),onSnapshot:(cb,er)=>onSnapshot(doc(fsdb,p),s=>cb(wrapDoc(s)),er)}),
  collection:n=>({onSnapshot:(cb,er)=>onSnapshot(collection(fsdb,n),s=>cb({docs:s.docs.map(d=>({id:d.id,data:()=>d.data()}))}),er)})};
-const stopAll=()=>{subs.forEach(u=>{try{u()}catch(e){}});subs=[]};
+const stop=a=>{a.forEach(u=>{try{u()}catch(e){}});a.length=0};
 function startData(){
- let got=0;const ready=()=>{if(++got>=3&&!S.loaded){S.loaded=true;render()}};
- const col=(name,key)=>{let first=true;subs.push(S.db.collection(name).onSnapshot(snap=>{const o={};for(const d of snap.docs){const v=d.data();o[d.id]={...v,id:v.id||d.id}}S[key]=o;if(first){first=false;ready()}if(!S.editEvent)render()},err=>{console.error(err);if(first){first=false;ready()}}))};
+ stop(subs);S.loaded=false;let got=0;const ready=()=>{if(++got>=3&&!S.loaded){S.loaded=true;render()}};
+ const col=(name,key)=>{let first=true;subs.push(S.db.collection(name).onSnapshot(snap=>{const o={};for(const d of snap.docs){const v=d.data();o[d.id]={...v,id:v.id||d.id}}S[key]=o;if(first){first=false;ready()}if(!S.editEvent&&!S.editPlayer)render()},err=>{console.error(name,err);if(first){first=false;ready()}}))};
  col("players","players");col("events","events");col("members","members");
- if(S.admin)col("allow","allow");
+ if(S.admin){col("allow","allow");col("requests","requests")}
  subs.push(S.db.doc("config/rules").onSnapshot(s=>{if(s.exists)S.cfg=s.data();render()},()=>{}));
 }
-if(auth)onAuthStateChanged(auth,u=>{
- stopAll();S.loaded=false;S.players={};S.events={};S.members={};S.allow={};
- if(!u){S.state="out";S.me=null;S.admin=false;document.body.classList.remove("admin");whoUpd();render();return}
- S.me=u.uid;S.email=(u.email||"").toLowerCase();S.state="checking";whoUpd();render();
- const owner=OWNERS.includes(S.email);
- subs.push(S.db.doc("allow/"+S.email).onSnapshot(s=>{
+function watchApply(){
+ stop(subs);
+ subs.push(S.db.doc("requests/"+S.me).onSnapshot(s=>{S.myReq=s.exists?s.data():null;if(S.myReq?.status==="approved")checkAccess();else render()},err=>{console.error(err);render()}));
+}
+function checkAccess(){
+ stop(gate);const owner=OWNERS.includes(S.email);
+ gate.push(S.db.doc("allow/"+S.email).onSnapshot(s=>{
   const a=s.exists?s.data():null;S.allowMe=a;
-  if(!a&&!owner){S.state="denied";render();return}
-  const adm=owner||!!a?.admin;const first=S.state!=="in"||adm!==S.admin;S.admin=adm;S.state="in";
-  document.body.classList.toggle("admin",S.admin);whoUpd();
-  if(first){const keep=subs.shift();stopAll();subs=[keep];startData()}
- },err=>{console.error(err);if(owner){S.admin=true;S.state="in";document.body.classList.add("admin");whoUpd();startData()}else{S.state="denied";render()}}));
+  if(!a&&!owner){if(S.state!=="apply"){S.state="apply";S.admin=false;watchApply()}render();return}
+  const adm=owner||!!a?.admin;const changed=S.state!=="in"||adm!==S.admin;S.admin=adm;S.state="in";whoUpd();
+  if(changed)startData();else render();
+ },err=>{
+  console.warn(err);
+  if(owner){S.admin=true;S.state="in";whoUpd();startData();return}
+  if(S.state!=="apply"){S.state="apply";S.admin=false;watchApply()}render();
+ }));
+}
+if(auth)onAuthStateChanged(auth,u=>{
+ stop(subs);stop(gate);S.loaded=false;S.players={};S.events={};S.members={};S.allow={};S.requests={};S.myReq=null;S.allowMe=null;
+ if(!u){S.state="out";S.me=null;S.email="";S.admin=false;whoUpd();render();return}
+ S.me=u.uid;S.email=(u.email||"").toLowerCase();S.state="checking";whoUpd();render();checkAccess();
 });
-function whoUpd(){const w=$("#who");w.textContent="";if(S.state==="in"||S.state==="denied"){const s=document.createElement("span");s.textContent=(S.admin?"管理員 · ":"")+S.email+" ";const b=document.createElement("button");b.className="sm";b.id="logout";b.textContent="登出";b.style.cssText="color:#fff;border-color:#fff";b.onclick=()=>signOut(auth);w.append(s,b)}}
+function whoUpd(){const w=$("#who");w.textContent="";if(!S.email)return;const s=document.createElement("span");s.textContent=(S.admin?"管理員 · ":"")+S.email;const b=document.createElement("button");b.className="sm";b.textContent="登出";b.onclick=()=>signOut(auth);w.append(s,b)}
 async function login(){const p=new GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});try{await signInWithPopup(auth,p)}catch(e){if(/popup/.test(e.code||""))await signInWithRedirect(auth,p);else toast("登入失敗："+(e.code||e.message))}}
-document.addEventListener("click",e=>{if(e.target.closest("#loginBtn"))login()});
-
 render();
 }
 </script>
