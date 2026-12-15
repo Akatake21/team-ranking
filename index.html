@@ -122,7 +122,7 @@ window.ADMIN_EMAILS = ["mingarnett21@gmail.com"];
  <nav class="scroll" id="nav"></nav>
 </header>
 <main id="app"><p class="sub">正在讀取戰隊資料…</p></main>
-<footer>Xtreme Dash · 僅限戰隊成員使用 · 積分以管理員登錄的成績為準</footer>
+<footer>Xtreme Dash · 積分以管理員登錄的成績為準</footer>
 <div id="msg" role="status"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
@@ -197,6 +197,7 @@ function vRank(){
  <div class="yun">YUNLIN<small>The Area South Of Zhuoshui River</small></div></div>${heroArt()}</section>
  <div class="bar"><label for="seasonSel" class="sub" style="margin:0">賽季</label><select id="seasonSel">${opts.map(o=>`<option value="${o}"${o===se?" selected":""}>${esc(seasonName(o))}</option>`).join("")}</select>
  <input id="q" type="search" placeholder="搜尋選手" aria-label="搜尋選手" style="flex:1 1 160px;max-width:260px"></div>`;
+ if(!myPlayer())h+=`<div class="note">你還沒設定自己的選手名字。<a href="#me">到「我的積分」設定 →</a></div>`;
  if(!heldThisMonth)h+=`<div class="note warn"><b>${Number(thisMonth.slice(5))} 月還沒有內部積分賽。</b> 規定每月至少打一次。</div>`;
  if(!st.length)return h+`<div class="empty">還沒有隊員資料。</div>`;
  const top=st.slice(0,3);const order=[1,0,2].filter(i=>top[i]);
@@ -248,7 +249,8 @@ function vPlayer(id){
 function vMe(){
  const id=myPlayer();if(id&&S.players[id])return vPlayer(id);
  return `<h1>我的積分</h1><p class="sub">選擇你在戰隊裡的名字，之後點「我的積分」就會直接看到自己的頁面。</p>
- <div class="bar"><select id="pick"><option value="">選擇我的名字…</option>${plist().filter(p=>p.active!==false).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select><button class="pri" id="pickGo">確定</button></div>`;
+ <div class="bar"><select id="pick"><option value="">選擇我的名字…</option>${plist().filter(p=>p.active!==false).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select><button class="pri" id="pickGo">確定</button></div>
+ <h2>名單裡沒有你？</h2><form class="ed" id="selfForm"><label>建立我的選手名字<input name="name" required maxlength="30" placeholder="選手暱稱"></label><div class="bar"><button class="pri" type="submit">建立並加入排行</button></div></form>`;
 }
 function rulesTable(){const c=cfg();const row=k=>{const t=c[k];return `<tr><td><span class="tag ${TYPES[k][1]}">${TYPES[k][0]}</span></td>${[0,1,2,3].map(i=>`<td class="num big">${t.places[i]??"—"}</td>`).join("")}<td class="num">${t.join||"—"}</td></tr>`};
  return `<table class="stack"><thead><tr><th>賽事</th><th class="num">冠軍</th><th class="num">亞軍</th><th class="num">季軍</th><th class="num">殿軍</th><th class="num">參加</th></tr></thead><tbody>${row("monthly")}${row("external")}${row("championship")}</tbody></table>`}
@@ -267,11 +269,11 @@ function vAdmin(){
  const thisMonth=today().slice(0,7);const held=Object.values(S.events).some(e=>e.type==="monthly"&&e.date.startsWith(thisMonth));
  const pend=pendingReqs().length;const open=Object.values(S.events).filter(e=>e.status!=="done").length;
  const se=seasonOf(today());const ch=Object.values(S.events).some(e=>e.type==="championship"&&seasonOf(e.date)===se);
- return `<h1>管理員區</h1><p class="sub">審核加入申請、登錄比賽成績、管理隊員與規則。這一區只有管理員看得到。</p>
- <div class="stats"><a class="stat ${pend?"hot":""}" href="#admin-team" style="text-decoration:none"><b>${pend}</b><span>待審核的加入申請</span></a>
+ return `<h1>管理員區</h1><p class="sub">登錄比賽成績、管理隊員、指定管理員與調整規則。這一區只有管理員看得到。</p>
+ <div class="stats"><div class="stat"><b>${Object.keys(S.members).length}</b><span>已登入使用的人</span></div>
  <a class="stat" href="#admin-events" style="text-decoration:none"><b>${open}</b><span>報名中、待登錄成績的賽事</span></a>
  <div class="stat"><b>${plist().filter(p=>p.active!==false).length}</b><span>在隊隊員</span></div>
- <div class="stat"><b>${Object.keys(S.allow).length}</b><span>白名單 Gmail</span></div></div>
+ <div class="stat"><b>${Object.values(S.allow).filter(a=>a.admin).length+OWNERS.length}</b><span>管理員</span></div></div>
  ${held?"":`<div class="note warn"><b>${Number(thisMonth.slice(5))} 月還沒有內部積分賽。</b> <a href="#admin-events">建立本月月賽 →</a></div>`}
  ${ch?"":`<div class="note">本季錦標賽還沒建立。到 <a href="#admin-events">賽事與成績</a> 新增一場類型為「錦標賽」的賽事。</div>`}`;
 }
@@ -299,16 +301,14 @@ function editForm(){
 }
 function vAdminTeam(){
  const pend=pendingReqs();const byPlayer={};for(const [em,a] of Object.entries(S.allow))if(a.player)byPlayer[a.player]=em;
- return `<h1>隊員與申請</h1><p class="sub">新隊員用 Google 登入網站後會送出加入申請，核准後才看得到資料。外部人員沒有核准就什麼都看不到。</p>
- <h2>待審核申請${pend.length?` <span class="badge">${pend.length}</span>`:""}</h2>
- ${pend.length?`<table class="stack"><thead><tr><th>申請名稱</th><th>Gmail</th><th>申請時間</th><th>對應隊員</th><th>操作</th></tr></thead><tbody>${pend.map(([uid,r])=>`<tr><td class="big">${esc(r.name)}</td><td>${esc(r.email)}</td><td>${esc(String(r.at||"").slice(0,16).replace("T"," "))}</td><td><select data-rqp="${esc(uid)}" aria-label="對應隊員"><option value="">新增為新隊員</option>${plist().filter(p=>!byPlayer[p.id]).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></td><td><button class="sm pri" data-ok="${esc(uid)}">核准</button> <button class="sm" data-no="${esc(uid)}">拒絕</button></td></tr>`).join("")}</tbody></table>`:'<div class="empty">目前沒有待審核的申請</div>'}
+ return `<h1>隊員管理</h1><p class="sub">任何人用 Google 登入後都能看排行、報名，也能自己建立選手名字。這裡可以改名、設為離隊，或指定管理員。</p>
  <h2>隊員名單</h2>
  <form class="ed" id="plForm"><div class="row"><label>新增隊員名稱<input name="name" required placeholder="選手暱稱"></label><label>隊員的 Gmail（可之後再填）<input name="email" type="email" placeholder="name@gmail.com"></label></div><div class="bar"><button class="pri" type="submit">＋ 加入隊員</button></div></form>
  ${plist().length?`<table class="stack"><thead><tr><th>隊員</th><th>狀態</th><th>登入 Gmail</th><th>操作</th></tr></thead><tbody>${plist().map(p=>`<tr><td><a href="#p-${p.id}" class="big">${esc(p.name)}</a></td><td>${p.active===false?"已離隊":"在隊"}</td><td>${byPlayer[p.id]?esc(byPlayer[p.id]):"—"}</td><td><button class="sm" data-ren="${p.id}">改名</button> <button class="sm" data-act="${p.id}">${p.active===false?"恢復":"設為離隊"}</button></td></tr>`).join("")}</tbody></table>`:'<div class="empty">還沒有隊員</div>'}
  ${S.editPlayer?`<form class="ed" id="renForm"><label>新名稱<input name="name" required value="${esc(S.players[S.editPlayer]?.name)}"></label><div class="bar"><button class="pri" type="submit">儲存</button><button type="button" id="renCancel">取消</button></div></form>`:""}
- <h2>登入白名單</h2><p class="sub">只有這些 Gmail 能進網站。管理員可以登錄成績、改規則。網站擁有者：${esc(OWNERS.join("、"))}（固定為管理員）。</p>
- <form class="ed" id="alForm"><div class="row"><label>Gmail<input name="email" type="email" required placeholder="name@gmail.com"></label><label>對應隊員<select name="player"><option value="">（不指定）</option>${plist().map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></label></div><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="admin"> 設為管理員</label><div class="bar"><button class="pri" type="submit">＋ 加入白名單</button></div></form>
- ${Object.keys(S.allow).length?`<table class="stack"><thead><tr><th>Gmail</th><th>對應隊員</th><th>身分</th><th>操作</th></tr></thead><tbody>${Object.entries(S.allow).sort().map(([em,a])=>`<tr><td>${esc(em)}</td><td>${a.player?esc(pname(a.player)):"—"}</td><td>${a.admin?"管理員":"隊員"}</td><td><button class="sm" data-adm="${esc(em)}">${a.admin?"取消管理員":"設為管理員"}</button> <button class="sm" data-rm="${esc(em)}">移除</button></td></tr>`).join("")}</tbody></table>`:'<div class="empty">白名單還是空的</div>'}`;
+ <h2>管理員與帳號對應</h2><p class="sub">在這裡加入的 Gmail 可以設為管理員（能登錄成績、改規則），或指定對應的隊員。網站擁有者：${esc(OWNERS.join("、"))}（固定為管理員）。</p>
+ <form class="ed" id="alForm"><div class="row"><label>Gmail<input name="email" type="email" required placeholder="name@gmail.com"></label><label>對應隊員<select name="player"><option value="">（不指定）</option>${plist().map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></label></div><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="admin"> 設為管理員</label><div class="bar"><button class="pri" type="submit">＋ 加入</button></div></form>
+ ${Object.keys(S.allow).length?`<table class="stack"><thead><tr><th>Gmail</th><th>對應隊員</th><th>身分</th><th>操作</th></tr></thead><tbody>${Object.entries(S.allow).sort().map(([em,a])=>`<tr><td>${esc(em)}</td><td>${a.player?esc(pname(a.player)):"—"}</td><td>${a.admin?"管理員":"隊員"}</td><td><button class="sm" data-adm="${esc(em)}">${a.admin?"取消管理員":"設為管理員"}</button> <button class="sm" data-rm="${esc(em)}">移除</button></td></tr>`).join("")}</tbody></table>`:'<div class="empty">目前只有網站擁有者是管理員</div>'}`;
 }
 function vAdminRules(){
  const c=cfg();
@@ -321,8 +321,8 @@ function vAdminRules(){
 }
 
 /* ---------- gate screens ---------- */
-function vLogin(){return `<section class="hero"><div><h1>Xtreme<br>Dash</h1><div class="rpm">ω = 17426 RPM · 戰隊成員專用</div>
- <p>用 Google 帳號登入。第一次登入的隊員會送出加入申請，管理員核准後就能看到積分。</p>
+function vLogin(){return `<section class="hero"><div><h1>Xtreme<br>Dash</h1><div class="rpm">ω = 17426 RPM · 戰隊積分站</div>
+ <p>用 Google 帳號登入，就能看積分排行、報名賽事、查看自己的積分。</p>
  <div class="bar"><button class="y" id="loginBtn">用 Google 登入</button></div>
  <div class="yun">YUNLIN<small>The Area South Of Zhuoshui River</small></div></div>${heroArt()}</section>`}
 function vApply(){
@@ -334,7 +334,7 @@ function vApply(){
 
 /* ---------- router ---------- */
 const MNAV=[["rank","賽季排行"],["events","賽事報名"],["champ","錦標賽"],["me","我的積分"],["rules","積分規則"]];
-const ANAV=[["admin","總覽"],["admin-events","賽事與成績"],["admin-team","隊員與申請"],["admin-rules","規則設定"]];
+const ANAV=[["admin","總覽"],["admin-events","賽事與成績"],["admin-team","隊員管理"],["admin-rules","規則設定"]];
 function render(){
  const hsh=location.hash.slice(1)||"rank";const inAdmin=hsh.startsWith("admin");
  $("#teamName").textContent=cfg().team||DEF.team;
@@ -383,6 +383,7 @@ app.addEventListener("click",async e=>{
 });
 app.addEventListener("submit",async e=>{
  e.preventDefault();const f=e.target;const fd=new FormData(f);
+ if(f.id==="selfForm"){const name=fd.get("name").trim();if(!name)return;const id=S.me;await w(async()=>{await S.db.doc("players/"+id).set({id,name,active:true,joined:today()});const m=S.members[S.me]||{};await S.db.doc("members/"+S.me).set({player:id,signups:m.signups||[]})},"已建立 "+name);return}
  if(f.id==="applyForm"){const name=fd.get("name").trim();if(!name)return;await w(()=>S.db.doc("requests/"+S.me).set({name,email:S.email,status:"pending",at:new Date().toISOString()}),"申請已送出");return}
  if(f.id==="evForm"){const ev=S.editEvent;const results=[];
   app.querySelectorAll("[data-rp]").forEach(c=>{if(c.checked){const pl=Number(app.querySelector(`[data-rk="${c.dataset.rp}"]`).value)||null;results.push({p:c.dataset.rp,place:pl})}});
@@ -408,7 +409,7 @@ function startData(){
  stop(subs);S.loaded=false;let got=0;const ready=()=>{if(++got>=3&&!S.loaded){S.loaded=true;render()}};
  const col=(name,key)=>{let first=true;subs.push(S.db.collection(name).onSnapshot(snap=>{const o={};for(const d of snap.docs){const v=d.data();o[d.id]={...v,id:v.id||d.id}}S[key]=o;if(first){first=false;ready()}if(!S.editEvent&&!S.editPlayer)render()},err=>{console.error(name,err);if(first){first=false;ready()}}))};
  col("players","players");col("events","events");col("members","members");
- if(S.admin){col("allow","allow");col("requests","requests")}
+ if(S.admin)col("allow","allow");
  subs.push(S.db.doc("config/rules").onSnapshot(s=>{if(s.exists)S.cfg=s.data();render()},()=>{}));
 }
 function watchApply(){
@@ -417,16 +418,8 @@ function watchApply(){
 }
 function checkAccess(){
  stop(gate);const owner=OWNERS.includes(S.email);
- gate.push(S.db.doc("allow/"+S.email).onSnapshot(s=>{
-  const a=s.exists?s.data():null;S.allowMe=a;
-  if(!a&&!owner){if(S.state!=="apply"){S.state="apply";S.admin=false;watchApply()}render();return}
-  const adm=owner||!!a?.admin;const changed=S.state!=="in"||adm!==S.admin;S.admin=adm;S.state="in";whoUpd();
-  if(changed)startData();else render();
- },err=>{
-  console.warn(err);
-  if(owner){S.admin=true;S.state="in";whoUpd();startData();return}
-  if(S.state!=="apply"){S.state="apply";S.admin=false;watchApply()}render();
- }));
+ const go=a=>{S.allowMe=a;const adm=owner||!!a?.admin;const changed=S.state!=="in"||adm!==S.admin;S.admin=adm;S.state="in";whoUpd();if(changed)startData();else render()};
+ gate.push(S.db.doc("allow/"+S.email).onSnapshot(s=>go(s.exists?s.data():null),err=>{console.warn(err);go(null)}));
 }
 if(auth)onAuthStateChanged(auth,u=>{
  stop(subs);stop(gate);S.loaded=false;S.players={};S.events={};S.members={};S.allow={};S.requests={};S.myReq=null;S.allowMe=null;
