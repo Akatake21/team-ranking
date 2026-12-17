@@ -129,9 +129,9 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {getFirestore,doc,setDoc,deleteDoc,collection,onSnapshot} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 {
-const DEF={v:3,team:"Xtreme Dash",monthly:{places:[6,4,2,2],join:0},external:{places:[3,2,1],join:0},championship:{places:[6,4,2,2],join:0},qualify:2,extMin:32,bigMin:64};
-const TYPES={monthly:["自辦／64人以上","m"],external:["外部 32 人賽","x"],championship:["錦標賽","c"]};
-const TKEYS=["monthly","championship","external"];
+const DEF={v:4,team:"Xtreme Dash",monthly:{places:[6,4,2,2],join:0},big:{places:[6,4,2,2],join:0},external:{places:[3,2,1],join:0},championship:{places:[6,4,2,2],join:0},qualify:2,extMin:32,bigMin:64};
+const TYPES={monthly:["內部自辦賽","m"],big:["外部 64 人以上","m"],external:["外部 32 人賽","x"],championship:["錦標賽","c"]};
+const TKEYS=["monthly","championship","big","external"];
 const S={state:"checking",allow:{},allowMe:null,email:"",players:{},events:{},members:{},requests:{},myReq:null,cfg:DEF,me:null,admin:false,loaded:false,season:null,editEvent:null,editPlayer:null};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -175,7 +175,7 @@ function heroArt(){return `<svg viewBox="0 0 400 320" role="img" aria-label="兩
 $("#logoSvg").innerHTML=logo();
 
 /* ---------- scoring ---------- */
-function catOf(ev){const c=cfg();return ev.type==="external"&&(Number(ev.size)||0)>=(Number(c.bigMin)||64)?"monthly":ev.type}
+function catOf(ev){const c=cfg();return ev.type==="external"&&(Number(ev.size)||0)>=(Number(c.bigMin)||64)?"big":ev.type}
 function ptsFor(ev,r){const c=cfg();const k=catOf(ev);if(k==="external"&&(Number(ev.size)||0)<(Number(c.extMin)||0))return 0;const t=c[k]||{places:[],join:0};if(r.place&&t.places[r.place-1]!=null)return Number(t.places[r.place-1])||0;return Number(t.join)||0}
 const doneEvents=()=>Object.values(S.events).filter(e=>e.status==="done").sort((a,b)=>b.date.localeCompare(a.date));
 const plist=()=>Object.values(S.players).sort((a,b)=>a.name.localeCompare(b.name,"zh-Hant"));
@@ -184,7 +184,7 @@ function standings(season,excludeChamp){
  const m={};for(const p of plist())if(p.active!==false)m[p.id]={id:p.id,pts:0,mon:0,ext:0,ch:0,n:0,w:0,podium:0};
  for(const e of doneEvents()){if(season!=="all"&&seasonOf(e.date)!==season)continue;if(excludeChamp&&e.type==="championship")continue;
   for(const r of e.results||[]){const s=m[r.p]||(S.players[r.p]?(m[r.p]={id:r.p,pts:0,mon:0,ext:0,ch:0,n:0,w:0,podium:0}):null);if(!s)continue;
-   const v=ptsFor(e,r);s.pts+=v;s.n++;const k=catOf(e);if(k==="monthly")s.mon+=v;else if(k==="external")s.ext+=v;else s.ch+=v;if(r.place===1)s.w++;if(r.place&&r.place<=3)s.podium++}}
+   const v=ptsFor(e,r);s.pts+=v;s.n++;const k=catOf(e);if(k==="monthly"||k==="big")s.mon+=v;else if(k==="external")s.ext+=v;else s.ch+=v;if(r.place===1)s.w++;if(r.place&&r.place<=3)s.podium++}}
  return Object.values(m).sort((a,b)=>b.pts-a.pts||b.w-a.w||b.podium-a.podium||pname(a.id).localeCompare(pname(b.id),"zh-Hant"));
 }
 function monthlyDone(pid,month){return doneEvents().some(e=>e.type==="monthly"&&e.date.startsWith(month)&&(e.results||[]).some(r=>r.p===pid))}
@@ -292,7 +292,7 @@ function vAdminEvents(){
  const all=Object.values(S.events).sort((a,b)=>b.date.localeCompare(a.date));
  return `<h1>賽事與成績</h1><p class="sub">建立賽事讓隊員報名；比完後按「登錄成績」填名次，狀態設為已完賽才會計入積分。</p>
  <div class="bar"><button class="pri" id="newEv">＋ 新增賽事</button></div>${S.editEvent?editForm():""}
- ${all.length?`<div class="grid">${all.map(e=>evRow(e,true)).join("")}</div>`:'<div class="empty">還沒有賽事</div>'}`;
+ ${all.length?TKEYS.concat(Object.keys(TYPES).filter(k=>!TKEYS.includes(k))).map(k=>{const g=all.filter(e=>(e.type==="external"&&catOf(e)==="big"?"big":e.type)===k);return g.length?`<h2>${TYPES[k][0]}（${g.length}）</h2><div class="grid">${g.map(e=>evRow(e,true)).join("")}</div>`:""}).join(""):'<div class="empty">還沒有賽事</div>'}`;
 }
 function editForm(){
  const e=S.editEvent;const signed=new Set(Object.values(S.members).filter(m=>(m.signups||[]).includes(e.id)).map(m=>m.player).filter(Boolean));
@@ -303,7 +303,7 @@ function editForm(){
  <div class="row"><label>類型<select name="type">${Object.entries(TYPES).filter(([k])=>TKEYS.includes(k)||e.type===k).map(([k,[n]])=>`<option value="${k}"${e.type===k?" selected":""}>${n}</option>`).join("")}</select></label>
  <label>日期<input type="date" name="date" required value="${esc(e.date)}"></label>
  <label>狀態<select name="status"><option value="open"${e.status!=="done"?" selected":""}>報名中</option><option value="done"${e.status==="done"?" selected":""}>已完賽（計入積分）</option></select></label></div>
- <label>參賽人數（外部比賽 ${cfg().extMin} 人以上才計分；${cfg().bigMin} 人以上比照自辦賽）<input type="number" min="0" name="size" value="${esc(e.size||"")}"></label>
+ <label>參賽人數（外部 32 人賽須達 ${cfg().extMin} 人以上才計分；${cfg().bigMin} 人以上請選「外部 64 人以上」）<input type="number" min="0" name="size" value="${esc(e.size||"")}"></label>
  <label>賽事名稱<input name="name" required value="${esc(e.name)}" placeholder="例如：12 月自辦積分賽"></label>
  <label>備註（地點、外部賽主辦等）<input name="note" value="${esc(e.note||"")}"></label>
  <div><b style="font-size:14px">成績</b><div class="sub" style="margin:2px 0 6px;font-size:14px">勾選有參賽的隊員；有名次就填數字，沒填名次算「參加」。外部比賽只需登錄打進前三名的隊員。</div>
@@ -327,7 +327,7 @@ function vAdminRules(){
  <form class="ed" id="cfgForm">
  <label>戰隊名稱<input name="team" value="${esc(c.team)}"></label>
  ${TKEYS.map(k=>`<div class="row"><label>${TYPES[k][0]}：各名次積分（用逗號分隔）<input name="${k}_p" value="${esc(c[k].places.join(","))}"></label><label>${TYPES[k][0]}：參加分<input type="number" min="0" name="${k}_j" value="${esc(c[k].join)}"></label></div>`).join("")}
- <div class="row"><label>外部比賽最低計分人數<input type="number" min="0" name="extMin" value="${esc(c.extMin)}"></label><label>比照自辦賽的人數門檻<input type="number" min="0" name="bigMin" value="${esc(c.bigMin)}"></label><label>每期得獎名次（前幾名）<input type="number" min="1" name="qualify" value="${esc(c.qualify)}"></label></div>
+ <div class="row"><label>外部比賽最低計分人數<input type="number" min="0" name="extMin" value="${esc(c.extMin)}"></label><label>外部 32 人賽填到幾人以上自動改算 64 人以上<input type="number" min="0" name="bigMin" value="${esc(c.bigMin)}"></label><label>每期得獎名次（前幾名）<input type="number" min="1" name="qualify" value="${esc(c.qualify)}"></label></div>
  <div class="bar"><button class="pri" type="submit">儲存規則</button></div></form>`;
 }
 
