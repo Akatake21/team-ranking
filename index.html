@@ -132,6 +132,7 @@ import {getFirestore,doc,setDoc,deleteDoc,collection,onSnapshot} from "https://w
 const DEF={v:4,team:"Xtreme Dash",monthly:{places:[6,4,2,2],join:0},big:{places:[6,4,2,2],join:0},external:{places:[3,2,1],join:0},championship:{places:[6,4,2,2],join:0},qualify:2,extMin:32,bigMin:64};
 const TYPES={monthly:["內部自辦賽","m"],big:["外部 64 人以上","m"],external:["外部 32 人賽","x"],championship:["錦標賽","c"]};
 const TKEYS=["monthly","championship","big","external"];
+const SIGNABLE=["monthly","championship"];// 只有內部自辦賽與錦標賽開放隊員自行報名
 const S={state:"checking",allow:{},allowMe:null,email:"",players:{},events:{},members:{},requests:{},myReq:null,cfg:DEF,me:null,admin:false,loaded:false,season:null,editEvent:null,editPlayer:null};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -220,14 +221,15 @@ function evRow(e,adm){
  let h=`<div class="card"><span class="tag ${tc}">${tn}</span> <span class="tag">${e.status==="done"?"已完賽":"報名中"}</span><h3 style="margin-top:8px">${esc(e.name)}</h3><div class="sub" style="margin:0 0 8px">${esc(e.date)}${e.size?" · "+esc(e.size)+" 人":""}${e.note?" · "+esc(e.note):""}${e.type==="external"&&(Number(e.size)||0)<cfg().extMin?` · <span class="no">未達 ${cfg().extMin} 人，不計分</span>`:""}${e.type==="external"&&catOf(e)==="big"?` · <span class="ok">${cfg().bigMin} 人以上，比照自辦賽計分</span>`:""}</div>`;
  if(e.status==="done"){const rs=[...(e.results||[])].sort((a,b)=>(a.place||99)-(b.place||99));
   h+=rs.length?`<ol style="margin:0;padding-left:1.4em">${rs.slice(0,8).map(r=>`<li${r.place?"":' style="list-style:none;margin-left:-1.4em"'}><a href="#p-${r.p}">${esc(pname(r.p))}</a> ${r.place?`第 ${r.place} 名`:"參加"} · <b class="ok">+${ptsFor(e,r)}</b></li>`).join("")}</ol>${rs.length>8?`<div class="sub" style="margin:4px 0 0">共 ${rs.length} 人參賽</div>`:""}`:'<div class="sub">沒有成績</div>';
- }else if(adm){h+=`<div><b>${signed}</b> 人已報名</div>${whoList}`}
+ }else if(!SIGNABLE.includes(e.type)){h+=`<div class="sub" style="margin:0">外部賽不開放報名，成績由管理員登錄</div>`}
+ else if(adm){h+=`<div><b>${signed}</b> 人已報名</div>${whoList}`}
  else{h+=`<div class="bar" style="margin:4px 0 0"><span>${signed} 人已報名</span>${myPlayer()?`<button class="sm ${mine?"":"pri"}" data-sign="${e.id}">${mine?"取消報名":"我要報名"}</button>`:`<a class="sm" href="#me">先設定我的名字才能報名 →</a>`}</div>${mine?'<div class="ok" style="margin-top:4px">✓ 你已報名</div>':""}${whoList}`}
  if(adm)h+=`<div style="margin-top:10px"><button class="sm y" data-edit="${e.id}">${e.status==="done"?"修改成績":"登錄成績"}</button> <button class="sm" data-del="${e.id}">刪除</button></div>`;
  return h+`</div>`;
 }
 function vEvents(){
- const all=Object.values(S.events).sort((a,b)=>b.date.localeCompare(a.date));const open=all.filter(e=>e.status!=="done"),done=all.filter(e=>e.status==="done");
- return `<h1>賽事報名</h1><p class="sub">管理員新增的賽事會出現在「報名中」，按「我要報名」就能報名，比賽前也可以取消。比完後由管理員登錄成績。</p>
+ const all=Object.values(S.events).sort((a,b)=>b.date.localeCompare(a.date));const open=all.filter(e=>e.status!=="done"&&SIGNABLE.includes(e.type)),done=all.filter(e=>e.status==="done");
+ return `<h1>賽事報名</h1><p class="sub">內部自辦賽和錦標賽開放報名：管理員新增後會出現在「報名中」，按「我要報名」即可，比賽前也可以取消。外部比賽不需報名，成績由管理員登錄。</p>
  <h2>報名中</h2>`+(open.length?`<div class="grid">${open.map(e=>evRow(e)).join("")}</div>`:'<div class="empty">目前沒有開放報名的賽事</div>')+
  `<h2>已完賽</h2>`+(done.length?`<div class="grid">${done.map(e=>evRow(e)).join("")}</div>`:'<div class="empty">還沒有完賽紀錄</div>');
 }
@@ -379,7 +381,7 @@ app.addEventListener("click",async e=>{
  if(b.id==="cancelEv"){S.editEvent=null;render();return}
  if(d.edit){S.editEvent=JSON.parse(JSON.stringify(S.events[d.edit]));if(S.editEvent.status!=="done")S.editEvent.status="done";render();$("#evForm")?.scrollIntoView({behavior:"smooth"});return}
  if(d.del){if(d.c!=="1"){d.c="1";b.textContent="再按一次確認刪除";return}await w(()=>S.db.doc("events/"+d.del).delete(),"已刪除");return}
- if(d.sign){if(!myPlayer()){location.hash="#me";toast("請先設定你的選手名字");return}const m=S.members[S.me]||{};const cur=new Set(m.signups||[]);cur.has(d.sign)?cur.delete(d.sign):cur.add(d.sign);
+ if(d.sign){if(!SIGNABLE.includes(S.events[d.sign]?.type))return;if(!myPlayer()){location.hash="#me";toast("請先設定你的選手名字");return}const m=S.members[S.me]||{};const cur=new Set(m.signups||[]);cur.has(d.sign)?cur.delete(d.sign):cur.add(d.sign);
   await w(()=>S.db.doc("members/"+S.me).set({player:myPlayer(),signups:[...cur]}),cur.has(d.sign)?"已報名":"已取消報名");return}
  if(b.id==="claim"){const m=S.members[S.me]||{};await w(()=>S.db.doc("members/"+S.me).set({player:d.p,signups:m.signups||[]}),"已設為我的積分");return}
  if(b.id==="pickGo"){const v=$("#pick").value;if(!v)return;const m=S.members[S.me]||{};await w(()=>S.db.doc("members/"+S.me).set({player:v,signups:m.signups||[]}),"已綁定");return}
