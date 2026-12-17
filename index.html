@@ -129,18 +129,19 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {getFirestore,doc,setDoc,deleteDoc,collection,onSnapshot} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 {
-const DEF={v:2,team:"Xtreme Dash",monthly:{places:[6,4,2,2],join:0},external:{places:[3,2,1],join:0},championship:{places:[],join:0},qualify:2,extMin:32,bigMin:64};
-const TYPES={monthly:["自辦／64人以上","m"],external:["外部 32 人賽","x"],championship:["錦標賽（舊）","c"]};
-const TKEYS=["monthly","external"];
+const DEF={v:3,team:"Xtreme Dash",monthly:{places:[6,4,2,2],join:0},external:{places:[3,2,1],join:0},championship:{places:[6,4,2,2],join:0},qualify:2,extMin:32,bigMin:64};
+const TYPES={monthly:["自辦／64人以上","m"],external:["外部 32 人賽","x"],championship:["錦標賽","c"]};
+const TKEYS=["monthly","championship","external"];
 const S={state:"checking",allow:{},allowMe:null,email:"",players:{},events:{},members:{},requests:{},myReq:null,cfg:DEF,me:null,admin:false,loaded:false,season:null,editEvent:null,editPlayer:null};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const app=$("#app");
 const pad=n=>String(n).padStart(2,"0");
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
-const seasonOf=ds=>{const [y,m]=ds.split("-").map(Number);return y+"-B"+Math.ceil(m/2)};
-const seasonName=s=>{if(s==="all")return "累積總榜";const [y,b]=s.split("-B");const m=Number(b)*2-1;return y+" 年 "+m+"–"+(m+1)+" 月"};
-const seasonMonths=s=>{const [y,b]=s.split("-B");const m=Number(b)*2-1;return [y+"-"+pad(m),y+"-"+pad(m+1)]};
+const P0=2026*12+11;// 第 1 期從 2026-12 開始，每兩個月一期
+const seasonOf=ds=>{const [y,m]=ds.split("-").map(Number);return "P"+(1000+Math.floor((y*12+m-1-P0)/2)+1)};
+const seasonMonths=s=>{const k=P0+(Number(s.slice(1))-1001)*2;return [k,k+1].map(i=>Math.floor(i/12)+"-"+pad(i%12+1))};
+const seasonName=s=>{if(s==="all")return "累積總榜";const n=Number(s.slice(1))-1000;const [a,b]=seasonMonths(s).map(x=>x.replace("-","/"));return (n>0?"第 "+n+" 期":"正式期前")+"（"+a+"–"+b+"）"};
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const toast=t=>{const m=$("#msg");m.textContent=t;m.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>m.style.display="none",2600)};
 const cfg=()=>S.cfg?.v===DEF.v?Object.assign({},DEF,S.cfg):DEF;
@@ -208,8 +209,8 @@ function vRank(){
  if(!st.length)return h+`<div class="empty">還沒有隊員資料。</div>`;
  const top=st.slice(0,3);const order=[1,0,2].filter(i=>top[i]);
  h+=`<div class="podium">${order.map(i=>`<a class="pd p${i+1}" href="#p-${top[i].id}"><span class="n">第 ${i+1} 名</span><div class="nm">${esc(pname(top[i].id))}</div><div class="pt">${top[i].pts}<small>分</small></div></a>`).join("")}</div>`;
- h+=`<table class="stack" id="rankT"><thead><tr><th>名次</th><th>選手</th><th class="num">總積分</th><th class="num">自辦／64+</th><th class="num">外部 32+</th><th class="num">冠軍</th>${se!=="all"?"<th>本月自辦賽</th>":""}</tr></thead><tbody>`+
- st.map((s,i)=>`<tr class="${se!=="all"&&i<q&&s.pts>0?"q":""}" title="${se!=="all"&&i<q&&s.pts>0?(i?"亞軍獎勵":"冠軍獎勵"):""}" data-n="${esc(pname(s.id))}"><td class="rk">${i+1}</td><td><a href="#p-${s.id}" class="big">${esc(pname(s.id))}</a>${s.id===myPlayer()?' <span class="tag x">我</span>':""}</td><td class="num big">${s.pts}</td><td class="num">${s.mon}</td><td class="num">${s.ext}</td><td class="num">${s.w}</td>${se!=="all"?`<td>${se===seasonOf(today())?(monthlyDone(s.id,thisMonth)?'<span class="ok">已打</span>':'<span class="no">未打</span>'):"—"}</td>`:""}</tr>`).join("")+`</tbody></table>`;
+ h+=`<table class="stack" id="rankT"><thead><tr><th>名次</th><th>選手</th><th class="num">總積分</th><th class="num">自辦／64+</th><th class="num">錦標賽</th><th class="num">外部 32+</th><th class="num">冠軍</th>${se!=="all"?"<th>本月自辦賽</th>":""}</tr></thead><tbody>`+
+ st.map((s,i)=>`<tr class="${se!=="all"&&i<q&&s.pts>0?"q":""}" title="${se!=="all"&&i<q&&s.pts>0?(i?"亞軍獎勵":"冠軍獎勵"):""}" data-n="${esc(pname(s.id))}"><td class="rk">${i+1}</td><td><a href="#p-${s.id}" class="big">${esc(pname(s.id))}</a>${s.id===myPlayer()?' <span class="tag x">我</span>':""}</td><td class="num big">${s.pts}</td><td class="num">${s.mon}</td><td class="num">${s.ch}</td><td class="num">${s.ext}</td><td class="num">${s.w}</td>${se!=="all"?`<td>${se===seasonOf(today())?(monthlyDone(s.id,thisMonth)?'<span class="ok">已打</span>':'<span class="no">未打</span>'):"—"}</td>`:""}</tr>`).join("")+`</tbody></table>`;
  return h;
 }
 function evRow(e,adm){
@@ -229,6 +230,16 @@ function vEvents(){
  <h2>報名中</h2>`+(open.length?`<div class="grid">${open.map(e=>evRow(e)).join("")}</div>`:'<div class="empty">目前沒有開放報名的賽事</div>')+
  `<h2>已完賽</h2>`+(done.length?`<div class="grid">${done.map(e=>evRow(e)).join("")}</div>`:'<div class="empty">還沒有完賽紀錄</div>');
 }
+function vChamp(){
+ const se=seasonOf(today());const st=standings(se).filter(s=>s.pts>0);const q=cfg().qualify;
+ const ch=Object.values(S.events).filter(e=>e.type==="championship").sort((a,b)=>b.date.localeCompare(a.date));
+ const cur=ch.filter(e=>seasonOf(e.date)===se),past=ch.filter(e=>seasonOf(e.date)!==se);
+ let h=`<h1>錦標賽</h1><p class="sub">每兩個月舉辦一次，積分與內部自辦賽相同（冠 ${cfg().championship.places.join("／")}），計入當期積分排名。</p><h2>${esc(seasonName(se))}</h2>`;
+ h+=cur.length?`<div class="grid">${cur.map(e=>evRow(e)).join("")}</div>`:`<div class="note">本期錦標賽尚未公布。</div>`;
+ h+=`<h2>本期積分前段</h2>`+(st.length?`<table class="stack"><thead><tr><th>名次</th><th>選手</th><th class="num">本期積分</th></tr></thead><tbody>${st.slice(0,8).map((s,i)=>`<tr class="${i<q?"q":""}"><td class="rk">${i+1}</td><td><a href="#p-${s.id}" class="big">${esc(pname(s.id))}</a></td><td class="num big">${s.pts}</td></tr>`).join("")}</tbody></table>`:'<div class="empty">本期還沒有積分紀錄</div>');
+ if(past.length)h+=`<h2>過去的錦標賽</h2><div class="grid">${past.map(e=>evRow(e)).join("")}</div>`;
+ return h;
+}
 function vPlayer(id){
  const p=S.players[id];if(!p)return `<div class="empty">找不到這位選手。<a href="#rank">回排行榜</a></div>`;
  const se=seasonOf(today());const st=standings(se);const idx=st.findIndex(s=>s.id===id);const s=st[idx]||{pts:0,mon:0,ext:0,ch:0,n:0,w:0,podium:0};
@@ -238,7 +249,7 @@ function vPlayer(id){
  const isMe=myPlayer()===id;const q=cfg().qualify;
  let h=`<div class="hero-p"><div class="mini"><svg viewBox="-60 -60 120 120" aria-hidden="true">${logo()}</svg><div><div style="font-weight:700;opacity:.85">${isMe?"我的積分":"選手個人頁"} · ${esc(seasonName(se))}</div><h1>${esc(p.name)}</h1><div>${idx>=0?`本期第 ${idx+1} 名${idx<q&&s.pts>0?" · 目前在得獎名次（前 "+q+" 名）":""}`:"本期尚無排名"}</div></div></div><div class="tot">${s.pts}<small> 本期積分</small></div></div>`;
  if(!isMe&&!S.allowMe?.player)h+=`<div class="bar"><button class="sm" id="claim" data-p="${id}">這是我，設為「我的積分」</button></div>`;
- h+=`<div class="stats"><div class="stat"><b>${s.mon}</b><span>自辦／64 人以上積分</span></div><div class="stat"><b>${s.ext}</b><span>外部 32 人賽積分</span></div><div class="stat"><b>${s.w}</b><span>本期冠軍次數</span></div><div class="stat hot"><b>${all.pts}</b><span>生涯累積積分</span></div></div>`;
+ h+=`<div class="stats"><div class="stat"><b>${s.mon}</b><span>自辦／64 人以上積分</span></div><div class="stat"><b>${s.ch}</b><span>錦標賽積分</span></div><div class="stat"><b>${s.ext}</b><span>外部 32 人賽積分</span></div><div class="stat"><b>${s.w}</b><span>本期冠軍次數</span></div><div class="stat hot"><b>${all.pts}</b><span>生涯累積積分</span></div></div>`;
  h+=`<h2>本期自辦賽出席</h2><p class="sub">每月至少參加一次內部積分賽。</p><div class="months">${seasonMonths(se).map(m=>{const f=m>nowM;const ok=monthlyDone(id,m);return `<div class="mo ${f?"f":ok?"y":"n"}"><b>${Number(m.slice(5))} 月</b>${f?"未到":ok?"已打":"缺席"}</div>`}).join("")}</div>`;
  h+=`<h2>比賽紀錄</h2>`+(hist.length?`<table class="stack"><thead><tr><th>日期</th><th>賽事</th><th>類型</th><th>名次</th><th class="num">積分</th></tr></thead><tbody>${hist.map(({e,r})=>`<tr><td>${esc(e.date)}</td><td>${esc(e.name)}</td><td><span class="tag ${TYPES[e.type]?.[1]||""}">${TYPES[e.type]?.[0]||""}</span></td><td>${r.place?"第 "+r.place+" 名":"參加"}</td><td class="num big">+${ptsFor(e,r)}</td></tr>`).join("")}</tbody></table>`:'<div class="empty">還沒有比賽紀錄</div>');
  return h;
@@ -253,12 +264,13 @@ function rulesTable(){const c=cfg();const row=k=>{const t=c[k];return `<tr><td><
  return `<table class="stack"><thead><tr><th>賽事</th><th class="num">冠軍</th><th class="num">亞軍</th><th class="num">季軍</th><th class="num">殿軍</th><th class="num">參加</th></tr></thead><tbody>${TKEYS.map(row).join("")}</tbody></table>`}
 function vRules(){
  const c=cfg();
- return `<h1>積分規則</h1><p class="sub">圖南戰隊公積金及積分獎勵辦法。每兩個月結算一次（1–2、3–4、5–6、7–8、9–10、11–12 月）。</p>
+ return `<h1>積分規則</h1><p class="sub">圖南戰隊公積金及積分獎勵辦法。每兩個月結算一次，2026/12–2027/01 為第 1 期，之後每兩個月一期。</p>
  <img src="rules.jpg" alt="圖南戰隊公積金及積分獎勵辦法" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto 20px;border-radius:14px">
  ${rulesTable()}
  <div class="grid" style="margin-top:16px">
  <div class="card"><h3>自辦賽或 ${c.bigMin} 人以上</h3>圖南戰隊自辦比賽，或 ${c.bigMin} 人以上的比賽：冠軍 +${c.monthly.places[0]??0}、亞軍 +${c.monthly.places[1]??0}、季軍殿軍各 +${c.monthly.places[2]??0}。</div>
  <div class="card"><h3>外部 ${c.extMin} 人規模比賽</h3>${c.extMin} 人以上的外部比賽：冠軍 +${c.external.places[0]??0}、亞軍 +${c.external.places[1]??0}、季軍 +${c.external.places[2]??0}。未達 ${c.extMin} 人不計分。</div>
+ <div class="card"><h3>錦標賽</h3>每兩個月舉辦一次，積分與內部自辦賽相同：冠軍 +${c.championship.places[0]??0}、亞軍 +${c.championship.places[1]??0}、季軍殿軍各 +${c.championship.places[2]??0}。</div>
  <div class="card"><h3>結算及獎勵</h3>每兩個月統計一次所有隊員的比賽積分，依個人累積總積分排名。第 1、2 名分別獲得冠軍及亞軍獎勵（同分另議）。</div>
  <div class="card"><h3>公積金</h3>每月繳交 100 元，每兩個月結算一次，專款購買獎盃／獎品頒發冠亞軍。</div></div>`;
 }
@@ -274,7 +286,7 @@ function vAdmin(){
  <div class="stat"><b>${plist().filter(p=>p.active!==false).length}</b><span>在隊隊員</span></div>
  <div class="stat"><b>${Object.values(S.allow).filter(a=>a.admin).length+OWNERS.length}</b><span>管理員</span></div></div>
  ${held?"":`<div class="note warn"><b>${Number(thisMonth.slice(5))} 月還沒有內部積分賽。</b> <a href="#admin-events">建立本月自辦賽 →</a></div>`}
-`;
+${Object.values(S.events).some(e=>e.type==="championship"&&seasonOf(e.date)===seasonOf(today()))?"":`<div class="note">本期（${esc(seasonName(seasonOf(today())))}）錦標賽還沒建立。到 <a href="#admin-events">賽事與成績</a> 新增一場類型為「錦標賽」的賽事。</div>`}`;
 }
 function vAdminEvents(){
  const all=Object.values(S.events).sort((a,b)=>b.date.localeCompare(a.date));
@@ -332,7 +344,7 @@ function vApply(){
 }
 
 /* ---------- router ---------- */
-const MNAV=[["rank","積分排行"],["events","賽事報名"],["me","我的積分"],["rules","積分規則"]];
+const MNAV=[["rank","積分排行"],["events","賽事報名"],["champ","錦標賽"],["me","我的積分"],["rules","積分規則"]];
 const ANAV=[["admin","總覽"],["admin-events","賽事與成績"],["admin-team","隊員管理"],["admin-rules","規則設定"]];
 function render(){
  const hsh=location.hash.slice(1)||"rank";const inAdmin=hsh.startsWith("admin");
@@ -349,7 +361,7 @@ function render(){
  if(!ok){app.innerHTML=`<p class="sub">正在讀取戰隊資料…</p>`;return}
  const keep=document.activeElement?.id;
  if(inAdmin&&!S.admin){app.innerHTML=`<div class="empty">管理員區只有管理員能進入。</div>`;return}
- app.innerHTML=hsh.startsWith("p-")?vPlayer(hsh.slice(2)):({events:vEvents,me:vMe,rules:vRules,admin:vAdmin,"admin-events":vAdminEvents,"admin-team":vAdminTeam,"admin-rules":vAdminRules}[hsh]||vRank)();
+ app.innerHTML=hsh.startsWith("p-")?vPlayer(hsh.slice(2)):({events:vEvents,champ:vChamp,me:vMe,rules:vRules,admin:vAdmin,"admin-events":vAdminEvents,"admin-team":vAdminTeam,"admin-rules":vAdminRules}[hsh]||vRank)();
  if(keep&&document.getElementById(keep))document.getElementById(keep).focus();
 }
 
